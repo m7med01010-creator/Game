@@ -458,7 +458,11 @@ button:focus-visible {
   transition: transform 0.25s var(--ease-pop), box-shadow 0.25s, background 0.25s;
   box-shadow: var(--shadow-soft);
   min-height: 140px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255, 107, 139, 0.15);
+  font-family: inherit;
 }
+.cat-card > * { pointer-events: none; }
 .cat-card:active { transform: scale(0.94); }
 .cat-card:hover  { background: rgba(255, 255, 255, 0.95); box-shadow: var(--shadow-pop); }
 .cat-card svg {
