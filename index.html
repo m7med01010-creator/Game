@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1" />
+  <meta name="theme-color" content="#FFD6E0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="A little gift for Lanya 🤍" />
+  <title>For my fishy 🤍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤍%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- SVG sprite of all five cats (re-used by scenes via <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+
+      <!-- Common body silhouette path (sitting cat) -->
+      <symbol id="cat-base" viewBox="0 0 200 220">
+        <!-- Tail -->
+        <g class="tail-group">
+          <path class="tail" d="M165 165 Q200 140 195 100 Q193 80 178 80" fill="currentColor" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" />
+        </g>
+        <!-- Body -->
+        <ellipse class="body" cx="100" cy="160" rx="68" ry="55" fill="currentColor" />
+        <!-- Front paws -->
+        <ellipse class="paw" cx="78" cy="205" rx="18" ry="11" fill="currentColor" />
+        <ellipse class="paw" cx="122" cy="205" rx="18" ry="11" fill="currentColor" />
+        <!-- Head -->
+        <g class="head-group">
+          <!-- Ears -->
+          <path class="ear ear-left" d="M52 70 L62 32 L86 60 Z" fill="currentColor" />
+          <path class="ear ear-right" d="M148 70 L138 32 L114 60 Z" fill="currentColor" />
+          <path class="ear-inner ear-inner-left" d="M62 50 L68 38 L78 56 Z" fill="#FFB5C5" opacity="0.85" />
+          <path class="ear-inner ear-inner-right" d="M138 50 L132 38 L122 56 Z" fill="#FFB5C5" opacity="0.85" />
+          <!-- Head circle -->
+          <circle class="head" cx="100" cy="95" r="55" fill="currentColor" />
+        </g>
+      </symbol>
+
+      <!-- Mila: creamy / white body, black-grey face shading, baby blue eyes -->
+      <symbol id="cat-mila" viewBox="0 0 200 220">
+        <g style="color:#FFF1E0">
+          <use href="#cat-base" />
+        </g>
+        <!-- Face shading (black/grey mask around eyes) -->
+        <g class="face-mask">
+          <path d="M58 88 Q70 70 100 70 Q130 70 142 88 Q138 118 100 122 Q62 118 58 88 Z" fill="#5a5560" opacity="0.55" />
+          <path d="M68 92 Q80 80 100 80 Q120 80 132 92 Q128 110 100 113 Q72 110 68 92 Z" fill="#2c2932" opacity="0.45" />
+        </g>
+        <!-- Eyes (baby blue) -->
+        <g class="eyes">
+          <ellipse class="eye-white eye-left" cx="82" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="eye-white eye-right" cx="118" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="pupil pupil-left" cx="82" cy="99" rx="6" ry="8" fill="#7EC8E3" />
+          <ellipse class="pupil pupil-right" cx="118" cy="99" rx="6" ry="8" fill="#7EC8E3" />
+          <ellipse class="pupil-dot" cx="82" cy="100" rx="2.4" ry="3.4" fill="#0e2336" />
+          <ellipse class="pupil-dot" cx="118" cy="100" rx="2.4" ry="3.4" fill="#0e2336" />
+          <circle cx="80" cy="96" r="1.6" fill="#fff" />
+          <circle cx="116" cy="96" r="1.6" fill="#fff" />
+        </g>
+        <!-- Nose + mouth -->
+        <path class="nose" d="M96 116 Q100 120 104 116 Q102 122 100 122 Q98 122 96 116 Z" fill="#E59AAE" />
+        <path class="mouth" d="M100 122 Q95 130 88 128 M100 122 Q105 130 112 128" stroke="#3b333a" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <!-- Cheek blush -->
+        <ellipse cx="65" cy="118" rx="7" ry="4" fill="#FFB5C5" opacity="0.6" />
+        <ellipse cx="135" cy="118" rx="7" ry="4" fill="#FFB5C5" opacity="0.6" />
+        <!-- Whiskers -->
+        <g stroke="#6f5b66" stroke-width="1.1" stroke-linecap="round" opacity="0.7">
+          <line x1="55" y1="118" x2="35" y2="115" />
+          <line x1="55" y1="123" x2="34" y2="125" />
+          <line x1="145" y1="118" x2="165" y2="115" />
+          <line x1="145" y1="123" x2="166" y2="125" />
+        </g>
+        <!-- Closed-eye overlay for happy/purring state -->
+        <g class="eyes-closed" opacity="0">
+          <path d="M74 99 Q82 95 90 99" stroke="#2c2932" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <path d="M110 99 Q118 95 126 99" stroke="#2c2932" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        </g>
+      </symbol>
+
+      <!-- Gurpa: darker grey, yellow eyes -->
+      <symbol id="cat-gurpa" viewBox="0 0 200 220">
+        <g style="color:#6e6a72">
+          <use href="#cat-base" />
+        </g>
+        <!-- Slight darker stripes -->
+        <g opacity="0.35" fill="#3f3c44">
+          <path d="M82 50 Q100 38 118 50 L116 60 Q100 50 84 60 Z" />
+          <path d="M50 150 Q60 145 70 152 L66 160 Q58 156 50 160 Z" />
+          <path d="M150 150 Q140 145 130 152 L134 160 Q142 156 150 160 Z" />
+        </g>
+        <!-- Eyes (yellow) -->
+        <g class="eyes">
+          <ellipse class="eye-white eye-left" cx="82" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="eye-white eye-right" cx="118" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="pupil pupil-left" cx="82" cy="99" rx="6.5" ry="9" fill="#F2C94C" />
+          <ellipse class="pupil pupil-right" cx="118" cy="99" rx="6.5" ry="9" fill="#F2C94C" />
+          <ellipse class="pupil-dot" cx="82" cy="100" rx="1.6" ry="6" fill="#1f1a12" />
+          <ellipse class="pupil-dot" cx="118" cy="100" rx="1.6" ry="6" fill="#1f1a12" />
+          <circle cx="80" cy="96" r="1.4" fill="#fff" />
+          <circle cx="116" cy="96" r="1.4" fill="#fff" />
+        </g>
+        <!-- Nose + mouth -->
+        <path class="nose" d="M96 116 Q100 120 104 116 Q102 122 100 122 Q98 122 96 116 Z" fill="#3b2a30" />
+        <path class="mouth" d="M100 122 Q95 130 88 128 M100 122 Q105 130 112 128" stroke="#1c1a1f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <ellipse cx="65" cy="120" rx="7" ry="4" fill="#FFB5C5" opacity="0.4" />
+        <ellipse cx="135" cy="120" rx="7" ry="4" fill="#FFB5C5" opacity="0.4" />
+        <g stroke="#1c1a1f" stroke-width="1.1" stroke-linecap="round" opacity="0.6">
+          <line x1="55" y1="118" x2="35" y2="115" />
+          <line x1="55" y1="123" x2="34" y2="125" />
+          <line x1="145" y1="118" x2="165" y2="115" />
+          <line x1="145" y1="123" x2="166" y2="125" />
+        </g>
+        <g class="eyes-closed" opacity="0">
+          <path d="M74 99 Q82 95 90 99" stroke="#1c1a1f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <path d="M110 99 Q118 95 126 99" stroke="#1c1a1f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        </g>
+      </symbol>
+
+      <!-- Pamo: lighter grey, white V from eyes to upper lip, yellow eyes -->
+      <symbol id="cat-pamo" viewBox="0 0 200 220">
+        <g style="color:#9e9aa3">
+          <use href="#cat-base" />
+        </g>
+        <!-- White V marking (distinctive!) -->
+        <g class="v-marking">
+          <path d="M75 100 L100 145 L125 100 L118 100 L100 130 L82 100 Z" fill="#FAF6F0" />
+          <path d="M94 130 L100 145 L106 130 Z" fill="#FAF6F0" />
+        </g>
+        <!-- Eyes (yellow) -->
+        <g class="eyes">
+          <ellipse class="eye-white eye-left" cx="82" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="eye-white eye-right" cx="118" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="pupil pupil-left" cx="82" cy="99" rx="6.5" ry="9" fill="#F2C94C" />
+          <ellipse class="pupil pupil-right" cx="118" cy="99" rx="6.5" ry="9" fill="#F2C94C" />
+          <ellipse class="pupil-dot" cx="82" cy="100" rx="1.6" ry="6" fill="#1f1a12" />
+          <ellipse class="pupil-dot" cx="118" cy="100" rx="1.6" ry="6" fill="#1f1a12" />
+          <circle cx="80" cy="96" r="1.4" fill="#fff" />
+          <circle cx="116" cy="96" r="1.4" fill="#fff" />
+        </g>
+        <!-- Nose + mouth (sitting on the white V) -->
+        <path class="nose" d="M96 118 Q100 122 104 118 Q102 124 100 124 Q98 124 96 118 Z" fill="#E59AAE" />
+        <path class="mouth" d="M100 124 Q95 132 88 130 M100 124 Q105 132 112 130" stroke="#3b333a" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <ellipse cx="65" cy="118" rx="7" ry="4" fill="#FFB5C5" opacity="0.5" />
+        <ellipse cx="135" cy="118" rx="7" ry="4" fill="#FFB5C5" opacity="0.5" />
+        <g stroke="#3b333a" stroke-width="1.1" stroke-linecap="round" opacity="0.65">
+          <line x1="55" y1="118" x2="35" y2="115" />
+          <line x1="55" y1="123" x2="34" y2="125" />
+          <line x1="145" y1="118" x2="165" y2="115" />
+          <line x1="145" y1="123" x2="166" y2="125" />
+        </g>
+        <g class="eyes-closed" opacity="0">
+          <path d="M74 99 Q82 95 90 99" stroke="#3b333a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <path d="M110 99 Q118 95 126 99" stroke="#3b333a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        </g>
+      </symbol>
+
+      <!-- Mica: light grey, yellow eyes -->
+      <symbol id="cat-mica" viewBox="0 0 200 220">
+        <g style="color:#c2bec6">
+          <use href="#cat-base" />
+        </g>
+        <!-- Soft tabby stripes for texture -->
+        <g opacity="0.28" fill="#8a868f">
+          <path d="M84 48 Q100 38 116 48 L114 60 Q100 52 86 60 Z" />
+          <path d="M50 160 Q60 156 70 162 L66 170 Q58 166 50 168 Z" />
+          <path d="M150 160 Q140 156 130 162 L134 170 Q142 166 150 168 Z" />
+        </g>
+        <!-- Eyes (yellow) -->
+        <g class="eyes">
+          <ellipse class="eye-white eye-left" cx="82" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="eye-white eye-right" cx="118" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="pupil pupil-left" cx="82" cy="99" rx="6.5" ry="9" fill="#F2C94C" />
+          <ellipse class="pupil pupil-right" cx="118" cy="99" rx="6.5" ry="9" fill="#F2C94C" />
+          <ellipse class="pupil-dot" cx="82" cy="100" rx="1.6" ry="6" fill="#1f1a12" />
+          <ellipse class="pupil-dot" cx="118" cy="100" rx="1.6" ry="6" fill="#1f1a12" />
+          <circle cx="80" cy="96" r="1.4" fill="#fff" />
+          <circle cx="116" cy="96" r="1.4" fill="#fff" />
+        </g>
+        <path class="nose" d="M96 116 Q100 120 104 116 Q102 122 100 122 Q98 122 96 116 Z" fill="#E59AAE" />
+        <path class="mouth" d="M100 122 Q95 130 88 128 M100 122 Q105 130 112 128" stroke="#3b333a" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <ellipse cx="65" cy="120" rx="7" ry="4" fill="#FFB5C5" opacity="0.5" />
+        <ellipse cx="135" cy="120" rx="7" ry="4" fill="#FFB5C5" opacity="0.5" />
+        <g stroke="#3b333a" stroke-width="1.1" stroke-linecap="round" opacity="0.6">
+          <line x1="55" y1="118" x2="35" y2="115" />
+          <line x1="55" y1="123" x2="34" y2="125" />
+          <line x1="145" y1="118" x2="165" y2="115" />
+          <line x1="145" y1="123" x2="166" y2="125" />
+        </g>
+        <g class="eyes-closed" opacity="0">
+          <path d="M74 99 Q82 95 90 99" stroke="#3b333a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <path d="M110 99 Q118 95 126 99" stroke="#3b333a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        </g>
+      </symbol>
+
+      <!-- Luna: tuxedo black with upside-down heart marking, yellow eyes -->
+      <symbol id="cat-luna" viewBox="0 0 200 220">
+        <g style="color:#222024">
+          <use href="#cat-base" />
+        </g>
+        <!-- White chest -->
+        <path d="M85 145 Q100 180 115 145 Q120 175 100 200 Q80 175 85 145 Z" fill="#FAF6F0" />
+        <!-- White paws -->
+        <ellipse cx="78" cy="207" rx="14" ry="7" fill="#FAF6F0" />
+        <ellipse cx="122" cy="207" rx="14" ry="7" fill="#FAF6F0" />
+        <!-- THE HEART (upside-down: lobes near the eyes, point reaching upper lip) -->
+        <g class="heart-marking">
+          <!-- Two rounded lobes -->
+          <path d="M100 78
+                   C 92 70, 76 70, 76 88
+                   C 76 100, 90 112, 100 124
+                   C 110 112, 124 100, 124 88
+                   C 124 70, 108 70, 100 78 Z"
+                fill="#FAF6F0" />
+          <!-- Downward point reaching the upper lip -->
+          <path d="M88 116 L100 148 L112 116 Z" fill="#FAF6F0" />
+        </g>
+        <!-- Eyes (yellow) -->
+        <g class="eyes">
+          <ellipse class="eye-white eye-left" cx="82" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="eye-white eye-right" cx="118" cy="98" rx="10" ry="11" fill="#fff" />
+          <ellipse class="pupil pupil-left" cx="82" cy="99" rx="6.5" ry="9" fill="#F2C94C" />
+          <ellipse class="pupil pupil-right" cx="118" cy="99" rx="6.5" ry="9" fill="#F2C94C" />
+          <ellipse class="pupil-dot" cx="82" cy="100" rx="1.6" ry="6" fill="#1f1a12" />
+          <ellipse class="pupil-dot" cx="118" cy="100" rx="1.6" ry="6" fill="#1f1a12" />
+          <circle cx="80" cy="96" r="1.4" fill="#fff" />
+          <circle cx="116" cy="96" r="1.4" fill="#fff" />
+        </g>
+        <path class="nose" d="M96 121 Q100 125 104 121 Q102 127 100 127 Q98 127 96 121 Z" fill="#E59AAE" />
+        <path class="mouth" d="M100 127 Q95 135 88 133 M100 127 Q105 135 112 133" stroke="#1c1a1f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <ellipse cx="65" cy="120" rx="7" ry="4" fill="#FFB5C5" opacity="0.45" />
+        <ellipse cx="135" cy="120" rx="7" ry="4" fill="#FFB5C5" opacity="0.45" />
+        <g stroke="#1c1a1f" stroke-width="1.1" stroke-linecap="round" opacity="0.65">
+          <line x1="55" y1="118" x2="35" y2="115" />
+          <line x1="55" y1="123" x2="34" y2="125" />
+          <line x1="145" y1="118" x2="165" y2="115" />
+          <line x1="145" y1="123" x2="166" y2="125" />
+        </g>
+        <g class="eyes-closed" opacity="0">
+          <path d="M74 99 Q82 95 90 99" stroke="#1c1a1f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <path d="M110 99 Q118 95 126 99" stroke="#1c1a1f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        </g>
+      </symbol>
+
+      <!-- Nugget the duck plushie -->
+      <symbol id="nugget-duck" viewBox="0 0 120 120">
+        <ellipse cx="60" cy="80" rx="38" ry="30" fill="#FFE066" />
+        <circle cx="60" cy="44" r="26" fill="#FFE066" />
+        <!-- Beak -->
+        <path d="M40 48 Q30 52 40 58 Q48 56 50 50 Z" fill="#FFA94D" />
+        <!-- Eye -->
+        <circle cx="62" cy="40" r="3.5" fill="#2c2932" />
+        <circle cx="63" cy="39" r="1.2" fill="#fff" />
+        <!-- Cheek -->
+        <circle cx="72" cy="50" r="3.5" fill="#FFB5C5" opacity="0.7" />
+        <!-- Wing -->
+        <path d="M50 75 Q65 65 80 78 Q75 92 60 90 Q50 86 50 75 Z" fill="#FFD43B" />
+        <!-- Little feet -->
+        <path d="M48 108 L42 116 L52 114 Z" fill="#FFA94D" />
+        <path d="M72 108 L66 116 L76 114 Z" fill="#FFA94D" />
+      </symbol>
+
+      <!-- Heart icon -->
+      <symbol id="heart" viewBox="0 0 32 32">
+        <path d="M16 28 C 6 20, 2 14, 2 9 C 2 4, 6 2, 10 2 C 13 2, 15 4, 16 6 C 17 4, 19 2, 22 2 C 26 2, 30 4, 30 9 C 30 14, 26 20, 16 28 Z" fill="currentColor" />
+      </symbol>
+
+      <!-- Yarn ball -->
+      <symbol id="yarn-ball" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="32" fill="#F8A5C2" />
+        <g stroke="#E66594" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85">
+          <path d="M12 36 Q40 28 68 38" />
+          <path d="M14 48 Q40 42 66 50" />
+          <path d="M20 26 Q40 18 60 24" />
+          <path d="M22 58 Q40 64 58 56" />
+          <path d="M16 40 Q30 20 64 30" />
+          <path d="M16 44 Q34 64 64 50" />
+        </g>
+        <path d="M68 38 Q78 36 80 28" stroke="#E66594" stroke-width="2" fill="none" stroke-linecap="round" />
+      </symbol>
+
+      <!-- Fish treat -->
+      <symbol id="fish-treat" viewBox="0 0 80 50">
+        <ellipse cx="32" cy="25" rx="24" ry="14" fill="#FFB088" />
+        <path d="M50 25 L72 12 L72 38 Z" fill="#FFB088" />
+        <circle cx="22" cy="22" r="3" fill="#3b2a30" />
+        <circle cx="22" cy="22" r="1" fill="#fff" />
+        <path d="M14 25 Q22 30 30 25" stroke="#A85A3A" stroke-width="1.4" fill="none" />
+        <line x1="40" y1="18" x2="42" y2="32" stroke="#E58A5F" stroke-width="1.5" />
+        <line x1="48" y1="18" x2="46" y2="32" stroke="#E58A5F" stroke-width="1.5" />
+      </symbol>
+
+      <!-- Brush -->
+      <symbol id="brush" viewBox="0 0 80 80">
+        <rect x="20" y="40" width="40" height="14" rx="6" fill="#D4A574" />
+        <rect x="48" y="42" width="22" height="10" rx="4" fill="#A87850" />
+        <g stroke="#F5E6D3" stroke-width="2" stroke-linecap="round">
+          <line x1="24" y1="40" x2="22" y2="28" />
+          <line x1="30" y1="40" x2="29" y2="26" />
+          <line x1="36" y1="40" x2="36" y2="25" />
+          <line x1="42" y1="40" x2="43" y2="26" />
+          <line x1="48" y1="40" x2="50" y2="28" />
+          <line x1="54" y1="40" x2="56" y2="30" />
+          <line x1="60" y1="40" x2="62" y2="32" />
+        </g>
+      </symbol>
+
+    </defs>
+  </svg>
+
+  <!-- Top bar: love meter + audio toggle -->
+  <header class="top-bar" id="topBar" hidden>
+    <div class="love-meter" aria-label="Hearts collected">
+      <span class="meter-slot" data-cat="mila"><svg class="meter-heart"><use href="#heart"/></svg></span>
+      <span class="meter-slot" data-cat="gurpa"><svg class="meter-heart"><use href="#heart"/></svg></span>
+      <span class="meter-slot" data-cat="pamo"><svg class="meter-heart"><use href="#heart"/></svg></span>
+      <span class="meter-slot" data-cat="mica"><svg class="meter-heart"><use href="#heart"/></svg></span>
+      <span class="meter-slot" data-cat="luna"><svg class="meter-heart"><use href="#heart"/></svg></span>
+    </div>
+    <div class="top-actions">
+      <button id="memoryBookBtn" class="icon-btn" aria-label="Open memory book" title="Memory book">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="badge" id="memoryCount">0</span>
+      </button>
+      <button id="audioToggle" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">
+        <svg id="audioOn" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="audioOff" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating particle layer -->
+  <div id="particleLayer" aria-hidden="true"></div>
+
+  <main id="game">
+
+    <!-- Opening scene -->
+    <section class="scene active" id="scene-opening" aria-label="Opening">
+      <div class="opening-card">
+        <div class="opening-hearts" aria-hidden="true">
+          <svg class="opening-heart h1"><use href="#heart"/></svg>
+          <svg class="opening-heart h2"><use href="#heart"/></svg>
+          <svg class="opening-heart h3"><use href="#heart"/></svg>
+        </div>
+        <p class="opening-eyebrow">a little gift for</p>
+        <h1 class="opening-title">my fishy <span aria-hidden="true">🤍</span></h1>
+        <p class="opening-sub">For our four months together,<br/>and for the five little ones you love.</p>
+        <button id="beginBtn" class="primary-btn">Tap to begin</button>
+        <p class="opening-foot">made with love by your darling</p>
+      </div>
+    </section>
+
+    <!-- Hub scene -->
+    <section class="scene" id="scene-hub" aria-label="Cozy room with the five cats" hidden>
+      <div class="hub-room">
+        <div class="hub-bg" aria-hidden="true">
+          <div class="window"></div>
+          <div class="shelf"></div>
+          <svg class="nugget-on-shelf" viewBox="0 0 120 120" aria-label="Nugget the duck"><use href="#nugget-duck"/></svg>
+          <div class="rug"></div>
+        </div>
+        <h2 class="hub-title">your little family</h2>
+        <p class="hub-sub" id="hubSub">tap a kitty to say hi 🤍</p>
+
+        <div class="cat-grid">
+          <button class="cat-card" data-cat="mila" aria-label="Mila">
+            <svg viewBox="0 0 200 220"><use href="#cat-mila"/></svg>
+            <span class="cat-name">Mila</span>
+          </button>
+          <button class="cat-card" data-cat="gurpa" aria-label="Gurpa">
+            <svg viewBox="0 0 200 220"><use href="#cat-gurpa"/></svg>
+            <span class="cat-name">Gurpa</span>
+          </button>
+          <button class="cat-card" data-cat="pamo" aria-label="Pamo">
+            <svg viewBox="0 0 200 220"><use href="#cat-pamo"/></svg>
+            <span class="cat-name">Pamo</span>
+          </button>
+          <button class="cat-card" data-cat="mica" aria-label="Mica">
+            <svg viewBox="0 0 200 220"><use href="#cat-mica"/></svg>
+            <span class="cat-name">Mica</span>
+          </button>
+          <button class="cat-card luna-card" data-cat="luna" aria-label="Luna (unlocks last)">
+            <svg viewBox="0 0 200 220"><use href="#cat-luna"/></svg>
+            <span class="cat-name">Luna</span>
+            <span class="lock-hint">meet the others first</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cat scene (per-cat interaction) -->
+    <section class="scene" id="scene-cat" aria-label="Cat interaction" hidden>
+      <button class="back-btn" id="backToHub" aria-label="Back to the room">← back</button>
+      <div class="cat-stage">
+        <h2 class="cat-stage-title" id="catStageTitle">Mila</h2>
+        <p class="cat-stage-hint" id="catStageHint">tap and hold to pet 💕</p>
+
+        <div class="cat-stage-area" id="catStageArea">
+          <svg class="big-cat" id="bigCat" viewBox="0 0 200 220" aria-hidden="true"><use id="bigCatUse" href="#cat-mila"/></svg>
+
+          <!-- Per-game elements (hidden/shown by JS) -->
+          <svg class="prop yarn" id="yarnProp" viewBox="0 0 80 80" hidden><use href="#yarn-ball"/></svg>
+          <svg class="prop fish" id="fishProp" viewBox="0 0 80 50" hidden><use href="#fish-treat"/></svg>
+          <svg class="prop brush" id="brushProp" viewBox="0 0 80 80" hidden><use href="#brush"/></svg>
+
+          <!-- Progress for each per-cat mini-goal -->
+          <div class="mini-progress" id="miniProgress" aria-label="Mini-game progress">
+            <div class="mini-progress-fill" id="miniProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory polaroid pop-up -->
+    <section class="scene memory-modal" id="scene-memory" hidden>
+      <div class="polaroid-wrap">
+        <div class="polaroid" id="polaroid">
+          <div class="polaroid-photo" id="polaroidPhoto">
+            <!-- Cat illustration appears here -->
+          </div>
+          <p class="polaroid-date" id="polaroidDate">Feb 14</p>
+          <p class="polaroid-text" id="polaroidText">…</p>
+        </div>
+        <button class="primary-btn" id="closePolaroidBtn">keep it 🤍</button>
+      </div>
+    </section>
+
+    <!-- Memory book scene (review all unlocked) -->
+    <section class="scene memory-modal" id="scene-book" hidden>
+      <div class="book-wrap">
+        <header class="book-header">
+          <h2>our little book</h2>
+          <button class="back-btn" id="closeBookBtn">close</button>
+        </header>
+        <div class="book-pages" id="bookPages"></div>
+      </div>
+    </section>
+
+    <!-- Final celebration scene -->
+    <section class="scene final-scene" id="scene-final" hidden>
+      <div class="final-bg" aria-hidden="true"></div>
+      <div class="final-content">
+        <h1 class="final-title">happy four months,<br/><span class="name-emph">Lanya</span> 🤍</h1>
+        <p class="final-days">it has been <span id="dayCount">…</span> days since January 20</p>
+
+        <div class="final-cats" aria-hidden="true">
+          <svg viewBox="0 0 200 220"><use href="#cat-mila"/></svg>
+          <svg viewBox="0 0 200 220"><use href="#cat-gurpa"/></svg>
+          <svg viewBox="0 0 200 220"><use href="#cat-pamo"/></svg>
+          <svg viewBox="0 0 200 220"><use href="#cat-mica"/></svg>
+          <svg viewBox="0 0 200 220"><use href="#cat-luna"/></svg>
+        </div>
+
+        <div class="final-letter">
+          <p>every message,</p>
+          <p>every meeting,</p>
+          <p>every hug —</p>
+          <p>has felt like home.</p>
+          <p class="spacer"></p>
+          <p>distance can't change this.</p>
+          <p>stress can't change this.</p>
+          <p>time can't change this.</p>
+          <p class="spacer"></p>
+          <p class="emphasis">if you're a bird, i'm a bird.</p>
+          <p class="signature">— always yours, your darling</p>
+        </div>
+
+        <div class="final-actions">
+          <button class="primary-btn" id="replayHubBtn">visit them again</button>
+          <button class="ghost-btn" id="replayAllBtn">play from the beginning</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
