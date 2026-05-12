@@ -11,7 +11,1089 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+/* ============================================
+   For Lanya 🤍  — Cute Cat Anniversary Game
+   ============================================ */
+
+:root {
+  --cream:   #FFF5EC;
+  --cream-2: #FFEFE0;
+  --blush:   #FFD6E0;
+  --blush-2: #FFC2D1;
+  --lavender:#E5D4FF;
+  --mint:    #D4F4E2;
+  --grey-bg: #EEEEF5;
+  --gold:    #F2C94C;
+  --ink:     #3b333a;
+  --ink-soft:#6f5b66;
+  --heart:   #FF6B8B;
+  --heart-glow: #FF9DB5;
+  --shadow-soft: 0 10px 30px rgba(110, 64, 91, 0.10), 0 2px 8px rgba(110, 64, 91, 0.06);
+  --shadow-pop:  0 14px 36px rgba(110, 64, 91, 0.18), 0 4px 12px rgba(110, 64, 91, 0.10);
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-soft: cubic-bezier(.4, 0, .2, 1);
+  --top-bar-h: 56px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+body {
+  font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 800px at 80% -10%, var(--blush) 0%, transparent 60%),
+    radial-gradient(1000px 700px at 0% 110%, var(--lavender) 0%, transparent 55%),
+    linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+  background-attachment: fixed;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Subtle drifting background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(400px 300px at 20% 30%, rgba(255, 214, 224, 0.45), transparent 60%),
+    radial-gradient(500px 400px at 80% 70%, rgba(229, 212, 255, 0.4), transparent 60%),
+    radial-gradient(300px 240px at 50% 90%, rgba(212, 244, 226, 0.4), transparent 60%);
+  filter: blur(8px);
+  animation: drift 30s ease-in-out infinite alternate;
+  z-index: -1;
+  pointer-events: none;
+}
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-3%, 2%) scale(1.04); }
+}
+
+/* ============================================
+   Top bar
+   ============================================ */
+.top-bar {
+  position: fixed;
+  top: env(safe-area-inset-top);
+  left: env(safe-area-inset-left);
+  right: env(safe-area-inset-right);
+  height: var(--top-bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 50;
+  background: rgba(255, 245, 236, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 214, 224, 0.5);
+}
+
+.love-meter {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.meter-slot {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: rgba(255, 107, 139, 0.18);
+  transition: color 0.4s var(--ease-pop), transform 0.4s var(--ease-pop);
+}
+.meter-slot.filled {
+  color: var(--heart);
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 6px var(--heart-glow));
+}
+.meter-heart {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  display: block;
+}
+.meter-slot.just-filled {
+  animation: heartPop 0.7s var(--ease-pop);
+}
+@keyframes heartPop {
+  0%   { transform: scale(0.5); }
+  50%  { transform: scale(1.6); }
+  100% { transform: scale(1.08); }
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 214, 224, 0.6);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s var(--ease-pop), background 0.2s;
+}
+.icon-btn:active { transform: scale(0.9); }
+.icon-btn:hover  { background: rgba(255, 255, 255, 0.95); }
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--heart);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  min-width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  font-family: 'Fredoka', sans-serif;
+  box-shadow: 0 2px 6px rgba(255, 107, 139, 0.4);
+}
+
+/* ============================================
+   Game / scenes
+   ============================================ */
+#game {
+  position: fixed;
+  inset: 0;
+  padding-top: calc(env(safe-area-inset-top) + var(--top-bar-h) + 8px);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+#game:has(#scene-opening.active) {
+  padding-top: env(safe-area-inset-top);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  padding: 20px 18px 24px;
+  display: none;
+  animation: sceneIn 0.5s var(--ease-soft);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.scene.active { display: flex; }
+.scene[hidden] { display: none; }
+
+@keyframes sceneIn {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Opening scene
+   ============================================ */
+#scene-opening {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(800px 600px at 50% 30%, rgba(255, 214, 224, 0.55), transparent 60%),
+    linear-gradient(180deg, var(--cream) 0%, #FFE5EC 100%);
+}
+
+.opening-card {
+  max-width: 360px;
+  width: 100%;
+  padding: 32px 24px 40px;
+  position: relative;
+}
+
+.opening-hearts {
+  position: relative;
+  height: 70px;
+  margin-bottom: 8px;
+}
+.opening-heart {
+  position: absolute;
+  color: var(--heart);
+  filter: drop-shadow(0 4px 10px rgba(255, 107, 139, 0.35));
+}
+.opening-heart.h1 { width: 50px; height: 50px; left: 50%; margin-left: -25px; top: 10px; animation: float 3.5s ease-in-out infinite; }
+.opening-heart.h2 { width: 28px; height: 28px; left: 22%; top: 22px; animation: float 4s 0.3s ease-in-out infinite; opacity: 0.7; }
+.opening-heart.h3 { width: 22px; height: 22px; right: 22%; top: 32px; animation: float 4.5s 0.7s ease-in-out infinite; opacity: 0.6; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-8px) rotate(3deg); }
+}
+
+.opening-eyebrow {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: var(--ink-soft);
+  margin: 0 0 4px;
+}
+.opening-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 44px;
+  margin: 0 0 16px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.opening-sub {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 32px;
+  line-height: 1.5;
+}
+.opening-foot {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: var(--ink-soft);
+  margin-top: 28px;
+  opacity: 0.8;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.primary-btn {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--heart) 0%, #FF8FA3 100%);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 107, 139, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s var(--ease-pop), box-shadow 0.2s;
+  letter-spacing: 0.3px;
+}
+.primary-btn:active {
+  transform: scale(0.95) translateY(1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 139, 0.3);
+}
+.primary-btn:hover {
+  box-shadow: 0 10px 24px rgba(255, 107, 139, 0.42), inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.ghost-btn {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(110, 91, 102, 0.25);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s var(--ease-pop);
+}
+.ghost-btn:active { transform: scale(0.95); }
+.ghost-btn:hover  { background: rgba(110, 91, 102, 0.06); }
+
+.back-btn {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(110, 91, 102, 0.15);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  transition: transform 0.2s var(--ease-pop), background 0.2s;
+}
+.back-btn:active { transform: scale(0.93); }
+.back-btn:hover  { background: rgba(255, 255, 255, 0.95); }
+
+button { font-family: inherit; }
+button:focus-visible {
+  outline: 2px solid var(--heart);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   Hub scene
+   ============================================ */
+#scene-hub {
+  flex-direction: column;
+  align-items: center;
+}
+
+.hub-room {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.hub-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.hub-bg .window {
+  position: absolute;
+  top: 6%;
+  right: 8%;
+  width: 110px;
+  height: 130px;
+  background: linear-gradient(180deg, #C8E6FF 0%, #FFE7C8 100%);
+  border-radius: 60px 60px 8px 8px;
+  border: 6px solid #F0E0C8;
+  box-shadow: var(--shadow-soft);
+  opacity: 0.55;
+}
+.hub-bg .window::before, .hub-bg .window::after {
+  content: '';
+  position: absolute;
+  background: #F0E0C8;
+}
+.hub-bg .window::before { left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-2px); }
+.hub-bg .window::after  { top: 50%; left: 0; right: 0; height: 4px; transform: translateY(-2px); }
+
+.hub-bg .shelf {
+  position: absolute;
+  top: 18%;
+  left: 6%;
+  width: 90px;
+  height: 8px;
+  background: #D4A574;
+  border-radius: 3px;
+  opacity: 0.7;
+}
+
+.nugget-on-shelf {
+  position: absolute;
+  top: calc(18% - 38px);
+  left: calc(6% + 22px);
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+  animation: bob 4s ease-in-out infinite;
+  z-index: 1;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-4px) rotate(2deg); }
+}
+
+.hub-bg .rug {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86%;
+  height: 28%;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 194, 209, 0.5) 0%, transparent 65%);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.hub-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  margin: 8px 0 4px;
+  color: var(--ink);
+  position: relative;
+  z-index: 2;
+}
+.hub-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+  padding: 6px;
+}
+@media (max-width: 380px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.cat-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 214, 224, 0.6);
+  border-radius: 20px;
+  padding: 10px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.25s var(--ease-pop), box-shadow 0.25s, background 0.25s;
+  box-shadow: var(--shadow-soft);
+  min-height: 140px;
+}
+.cat-card:active { transform: scale(0.94); }
+.cat-card:hover  { background: rgba(255, 255, 255, 0.95); box-shadow: var(--shadow-pop); }
+.cat-card svg {
+  width: 92px;
+  height: 100px;
+  transition: transform 0.4s var(--ease-pop);
+}
+.cat-card:hover svg { transform: scale(1.05) translateY(-2px); }
+
+.cat-card.met {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 230, 240, 0.85) 100%);
+}
+.cat-card.met::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  background: var(--heart);
+  border-radius: 50%;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 28 C 6 20, 2 14, 2 9 C 2 4, 6 2, 10 2 C 13 2, 15 4, 16 6 C 17 4, 19 2, 22 2 C 26 2, 30 4, 30 9 C 30 14, 26 20, 16 28 Z' fill='black'/></svg>") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 28 C 6 20, 2 14, 2 9 C 2 4, 6 2, 10 2 C 13 2, 15 4, 16 6 C 17 4, 19 2, 22 2 C 26 2, 30 4, 30 9 C 30 14, 26 20, 16 28 Z' fill='black'/></svg>") center / contain no-repeat;
+  box-shadow: 0 0 8px var(--heart-glow);
+}
+
+.cat-name {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.cat-card.locked {
+  filter: grayscale(0.5) opacity(0.55);
+  cursor: not-allowed;
+}
+.cat-card.locked:active { transform: none; }
+.lock-hint {
+  display: none;
+  font-family: 'Caveat', cursive;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: -2px;
+}
+.cat-card.locked .lock-hint { display: block; }
+.cat-card.locked .cat-name { display: none; }
+
+.luna-card.ready {
+  background: linear-gradient(135deg, rgba(255, 230, 240, 0.95) 0%, rgba(229, 212, 255, 0.95) 100%);
+  filter: none;
+  cursor: pointer;
+  animation: gentlePulse 2.2s ease-in-out infinite;
+}
+.luna-card.ready .lock-hint { display: none; }
+.luna-card.ready .cat-name { display: block; }
+@keyframes gentlePulse {
+  0%, 100% { box-shadow: var(--shadow-soft); }
+  50%      { box-shadow: 0 0 28px rgba(255, 107, 139, 0.4), var(--shadow-pop); }
+}
+
+/* Idle cat animations */
+.cat-card .tail-group     { transform-origin: 165px 165px; animation: tailSwish 5s ease-in-out infinite; }
+.cat-card .head-group     { transform-origin: 100px 110px; animation: headBob 4.5s ease-in-out infinite; }
+.cat-card .ear-left       { transform-origin: 68px 60px; animation: earTwitchL 7s ease-in-out infinite; }
+.cat-card .ear-right      { transform-origin: 132px 60px; animation: earTwitchR 8s ease-in-out infinite; }
+.cat-card svg .eyes        { animation: blink 5s ease-in-out infinite; transform-origin: 100px 99px; }
+
+@keyframes tailSwish {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-6deg); }
+}
+@keyframes headBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+@keyframes earTwitchL {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92%           { transform: rotate(-8deg); }
+}
+@keyframes earTwitchR {
+  0%, 80%, 100% { transform: rotate(0deg); }
+  84%           { transform: rotate(8deg); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.05); }
+}
+
+/* ============================================
+   Cat scene (per-cat interaction)
+   ============================================ */
+#scene-cat {
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.cat-stage {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  padding-top: 40px;
+}
+.cat-stage-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.cat-stage-hint {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+  min-height: 28px;
+}
+
+.cat-stage-area {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 250px);
+  min-height: 360px;
+  max-height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 230, 240, 0.55) 100%);
+  border: 1px solid rgba(255, 214, 224, 0.5);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.big-cat {
+  width: 200px;
+  height: 220px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s var(--ease-pop);
+  cursor: pointer;
+}
+.big-cat.purring {
+  animation: purr 0.6s ease-in-out infinite;
+}
+.big-cat.bounce {
+  animation: bouncy 0.45s var(--ease-pop);
+}
+.big-cat.happy-stretch {
+  animation: stretch 1.2s var(--ease-soft);
+}
+@keyframes purr {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.02); }
+}
+@keyframes bouncy {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-14px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes stretch {
+  0%, 100% { transform: scale(1) skewX(0deg); }
+  50%      { transform: scale(1.08) skewX(-2deg); }
+}
+
+.big-cat .tail-group { transform-origin: 165px 165px; animation: tailSwish 3s ease-in-out infinite; }
+.big-cat .head-group { transform-origin: 100px 110px; animation: headBob 3.5s ease-in-out infinite; }
+.big-cat .eyes       { animation: blink 4s ease-in-out infinite; transform-origin: 100px 99px; }
+
+.big-cat.eyes-closed .eyes-closed { opacity: 1 !important; }
+.big-cat.eyes-closed .eyes        { opacity: 0; }
+
+/* Props */
+.prop {
+  position: absolute;
+  z-index: 3;
+  pointer-events: auto;
+  cursor: grab;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+  touch-action: none;
+  user-select: none;
+}
+.prop.dragging { cursor: grabbing; transition: none; }
+.prop.yarn   { width: 70px; height: 70px; bottom: 30px; right: 30px; }
+.prop.fish   { width: 80px; height: 50px; bottom: 40px; right: 30px; }
+.prop.brush  { width: 80px; height: 80px; bottom: 30px; right: 30px; }
+
+.prop.yarn { animation: gentleSpin 6s linear infinite; }
+@keyframes gentleSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.prop.dragging { animation: none !important; }
+
+/* Pamo V-marking glow when happy */
+.big-cat.happy .v-marking path,
+.big-cat.happy .heart-marking path {
+  filter: drop-shadow(0 0 8px rgba(255, 230, 250, 0.9));
+}
+
+/* Luna heart pulse on finale */
+.big-cat.heart-pulse .heart-marking {
+  animation: heartPulse 1s ease-in-out infinite;
+  transform-origin: 100px 110px;
+}
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 200, 220, 0.5)); }
+  50%      { transform: scale(1.12); filter: drop-shadow(0 0 16px rgba(255, 107, 139, 0.7)); }
+}
+
+/* Mini progress bar */
+.mini-progress {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: 70%;
+  max-width: 240px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 4;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+}
+.mini-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--heart) 0%, #FFB088 100%);
+  border-radius: 999px;
+  transition: width 0.4s var(--ease-pop);
+  box-shadow: 0 0 8px var(--heart-glow);
+}
+
+/* ============================================
+   Particles
+   ============================================ */
+#particleLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.particle.heart {
+  color: var(--heart);
+  animation: rise 1.4s var(--ease-soft) forwards;
+}
+.particle.sparkle {
+  color: var(--gold);
+  animation: sparkle 0.9s var(--ease-soft) forwards;
+}
+.particle.fur {
+  width: 14px;
+  height: 8px;
+  border-radius: 50%;
+  animation: furFloat 1.6s var(--ease-soft) forwards;
+}
+.particle svg { width: 100%; height: 100%; fill: currentColor; }
+.particle.heart svg, .particle.sparkle svg { display: block; }
+@keyframes rise {
+  0%   { transform: translate(0, 0) scale(0.4) rotate(-10deg); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), var(--dy, -120px)) scale(1) rotate(var(--rot, 10deg)); opacity: 0; }
+}
+@keyframes sparkle {
+  0%   { transform: translate(0, 0) scale(0.2); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), var(--dy, -60px)) scale(1.2); opacity: 0; }
+}
+@keyframes furFloat {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0.9; }
+  100% { transform: translate(var(--dx, 60px), var(--dy, -80px)) rotate(180deg); opacity: 0; }
+}
+
+/* ============================================
+   Memory polaroid
+   ============================================ */
+.memory-modal {
+  background: rgba(60, 50, 70, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.polaroid-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 320px;
+  padding: 24px;
+}
+
+.polaroid {
+  background: #FFFDF8;
+  padding: 14px 14px 22px;
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25), 0 6px 16px rgba(0,0,0,0.15);
+  transform: rotate(-2deg);
+  animation: polaroidIn 0.6s var(--ease-pop);
+  width: 100%;
+}
+@keyframes polaroidIn {
+  0%   { opacity: 0; transform: rotate(-2deg) scale(0.6) translateY(40px); }
+  100% { opacity: 1; transform: rotate(-2deg) scale(1) translateY(0); }
+}
+
+.polaroid-photo {
+  width: 100%;
+  height: 230px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFE5EC 0%, #F5E6D3 100%);
+  margin-bottom: 14px;
+  overflow: hidden;
+  position: relative;
+}
+.polaroid-photo svg {
+  width: 80%;
+  height: 80%;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+}
+.polaroid-photo .photo-overlay {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+.polaroid-date {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  text-align: right;
+}
+.polaroid-text {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0;
+  text-align: center;
+}
+
+/* ============================================
+   Memory book
+   ============================================ */
+.book-wrap {
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  max-height: 90vh;
+  background: #FFFDF8;
+  border-radius: 18px;
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: polaroidIn 0.4s var(--ease-pop);
+  transform: none;
+}
+.book-header {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.book-header h2 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--ink);
+}
+.book-header .back-btn { position: static; }
+.book-pages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.book-page {
+  background: #FFFDF8;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.book-page-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #FFE5EC 0%, #F5E6D3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.book-page-photo svg { width: 70px; height: 70px; }
+.book-page-text {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.book-page-date {
+  font-family: 'Caveat', cursive;
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.book-empty {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: var(--ink-soft);
+  padding: 40px 20px;
+}
+
+/* ============================================
+   Final scene
+   ============================================ */
+#scene-final {
+  background:
+    radial-gradient(800px 600px at 50% 0%, rgba(229, 212, 255, 0.6), transparent 60%),
+    radial-gradient(800px 600px at 50% 100%, rgba(255, 214, 224, 0.65), transparent 60%),
+    linear-gradient(180deg, #FFF0F4 0%, #FFE5EC 100%);
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 18px 40px;
+  overflow-y: auto;
+}
+
+.final-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.6) 0, transparent 8%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.5) 0, transparent 7%),
+    radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.5) 0, transparent 6%),
+    radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.5) 0, transparent 5%);
+  animation: twinkle 8s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  0%   { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.final-content {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  animation: sceneIn 1s var(--ease-soft);
+}
+
+.final-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 8px 0 4px;
+  color: var(--ink);
+}
+.name-emph {
+  background: linear-gradient(135deg, var(--heart) 0%, #C77DFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.final-days {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+#dayCount {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  color: var(--heart);
+  font-size: 26px;
+}
+
+.final-cats {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 4px;
+  margin: 16px 0 20px;
+  flex-wrap: wrap;
+}
+.final-cats svg {
+  width: 64px;
+  height: 70px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  animation: floatGentle 4s ease-in-out infinite;
+}
+.final-cats svg:nth-child(1) { animation-delay: 0s; }
+.final-cats svg:nth-child(2) { animation-delay: 0.4s; }
+.final-cats svg:nth-child(3) { animation-delay: 0.8s; }
+.final-cats svg:nth-child(4) { animation-delay: 1.2s; }
+.final-cats svg:nth-child(5) { animation-delay: 1.6s; transform: scale(1.1); }
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.final-cats svg:nth-child(5) {
+  animation-name: floatGentleBig;
+}
+@keyframes floatGentleBig {
+  0%, 100% { transform: translateY(0) scale(1.1); }
+  50%      { transform: translateY(-6px) scale(1.12); }
+}
+
+.final-letter {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 214, 224, 0.5);
+  border-radius: 22px;
+  padding: 22px 20px;
+  margin: 0 auto 24px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  max-width: 360px;
+}
+.final-letter p { margin: 0; }
+.final-letter .spacer { height: 8px; }
+.final-letter .emphasis {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--heart);
+  margin-top: 10px;
+}
+.final-letter .signature {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 20px;
+}
+
+.final-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Confetti particles for finale */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+  pointer-events: none;
+  z-index: 99;
+}
+@keyframes confettiFall {
+  0%   { transform: translate(0, -10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx, 0), 110vh) rotate(720deg); opacity: 0.8; }
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+  body::before, .nugget-on-shelf, .opening-heart,
+  .luna-card.ready, .final-cats svg, .final-bg {
+    animation: none !important;
+  }
+  .particle { display: none; }
+}
+
+/* ============================================
+   Small screen tweaks
+   ============================================ */
+@media (max-height: 640px) {
+  .opening-title { font-size: 36px; }
+  .final-title { font-size: 26px; }
+  .cat-stage-area { min-height: 300px; }
+  .big-cat { width: 170px; height: 187px; }
+}
+@media (max-width: 360px) {
+  .hub-title { font-size: 24px; }
+  .cat-card svg { width: 78px; height: 86px; }
+  .final-cats svg { width: 52px; height: 58px; }
+}
+
+</style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤍%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -480,6 +1562,921 @@
 
   </main>
 
-  <script src="app.js" defer></script>
+  <script>
+/* ============================================
+   For Lanya 🤍  — Cute Cat Anniversary Game
+   ============================================ */
+(() => {
+  'use strict';
+
+  // ---------- Constants ----------
+  const ANNIVERSARY_START = new Date(2026, 0, 20); // Jan 20, 2026 (month is 0-indexed)
+  const STORAGE_KEY = 'lanya-cat-game-v1';
+
+  const CATS = {
+    mila:  { name: 'Mila',  hint: 'tap and hold to pet 💕',   game: 'pet'    },
+    gurpa: { name: 'Gurpa', hint: 'drag the fish to her 🐟',   game: 'feed'   },
+    pamo:  { name: 'Pamo',  hint: 'drag the yarn — she\'ll chase 🧶', game: 'yarn' },
+    mica:  { name: 'Mica',  hint: 'swipe to brush her fur ✨',  game: 'brush'  },
+    luna:  { name: 'Luna',  hint: 'tap her gently 🤍',          game: 'luna'   },
+  };
+
+  const MEMORIES = {
+    mila: {
+      date: 'a day at So Delicious',
+      title: 'our first time seeing each other',
+      text: 'black tank top, leather jacket. you came out pretending to film a tiktok. i almost got hit by a car thinking about you. best day of my life.',
+      cat: 'mila',
+    },
+    gurpa: {
+      date: 'february 14',
+      title: 'valentine\'s park',
+      text: 'i brought you nugget and a cat headband that reminded me of luna. your dad was praying nearby. that hug — my hand on your waist — i\'ll never forget it.',
+      cat: 'gurpa',
+    },
+    pamo: {
+      date: 'the coffee shop',
+      title: 'time stopped',
+      text: 'you sat next to me. i pulled you close, and your head landed on my chest. that hug felt like home.',
+      cat: 'pamo',
+    },
+    mica: {
+      date: 'every day',
+      title: 'things about you',
+      text: 'you are soft, sentimental, and the most loving person i know. you feel everything deeply. you are my fishy, my love, my darling, my wife.',
+      cat: 'mica',
+    },
+  };
+
+  // ---------- State (loaded / persisted) ----------
+  const defaultState = {
+    seen: false,
+    met: { mila: false, gurpa: false, pamo: false, mica: false, luna: false },
+    memories: { mila: false, gurpa: false, pamo: false, mica: false },
+    audio: false,
+  };
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { ...defaultState };
+      const parsed = JSON.parse(raw);
+      return { ...defaultState, ...parsed, met: { ...defaultState.met, ...(parsed.met||{}) }, memories: { ...defaultState.memories, ...(parsed.memories||{}) } };
+    } catch { return { ...defaultState }; }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  // ---------- Helpers ----------
+  const $  = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  const dist = (x1, y1, x2, y2) => Math.hypot(x2-x1, y2-y1);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Scene routing ----------
+  const SCENES = ['scene-opening', 'scene-hub', 'scene-cat', 'scene-memory', 'scene-book', 'scene-final'];
+  function showScene(id, { keepTopBar = true } = {}) {
+    SCENES.forEach(s => {
+      const el = document.getElementById(s);
+      if (!el) return;
+      const isTarget = (s === id);
+      el.classList.toggle('active', isTarget);
+      el.hidden = !isTarget;
+    });
+    const topBar = $('#topBar');
+    if (topBar) {
+      topBar.hidden = !keepTopBar || (id === 'scene-opening');
+    }
+    // Scroll to top on scene change
+    const el = document.getElementById(id);
+    if (el) el.scrollTop = 0;
+  }
+
+  // ---------- Top bar / love meter ----------
+  function refreshLoveMeter(animateCat) {
+    $$('.meter-slot').forEach(slot => {
+      const cat = slot.dataset.cat;
+      const filled = !!state.met[cat];
+      const wasFilled = slot.classList.contains('filled');
+      slot.classList.toggle('filled', filled);
+      if (filled && !wasFilled && cat === animateCat) {
+        slot.classList.add('just-filled');
+        setTimeout(() => slot.classList.remove('just-filled'), 700);
+      }
+    });
+  }
+
+  function refreshMemoryBadge() {
+    const count = Object.values(state.memories).filter(Boolean).length;
+    $('#memoryCount').textContent = count;
+  }
+
+  function refreshHub() {
+    const allOthersMet = ['mila', 'gurpa', 'pamo', 'mica'].every(c => state.met[c]);
+    $$('.cat-card').forEach(card => {
+      const cat = card.dataset.cat;
+      card.classList.toggle('met', !!state.met[cat]);
+      if (cat === 'luna') {
+        card.classList.toggle('locked', !allOthersMet && !state.met.luna);
+        card.classList.toggle('ready', allOthersMet && !state.met.luna);
+      }
+    });
+    const remaining = ['mila', 'gurpa', 'pamo', 'mica'].filter(c => !state.met[c]).length;
+    const hubSub = $('#hubSub');
+    if (state.met.luna) {
+      hubSub.textContent = 'visit them any time you miss them 🤍';
+    } else if (allOthersMet) {
+      hubSub.textContent = 'luna is ready for you 🤍';
+    } else if (remaining < 4) {
+      hubSub.textContent = `${4 - remaining} of 4 said hi — keep going 💕`;
+    } else {
+      hubSub.textContent = 'tap a kitty to say hi 🤍';
+    }
+  }
+
+  // ---------- Particles ----------
+  const particleLayer = $('#particleLayer');
+
+  function spawnHeart(x, y, color) {
+    if (reducedMotion) return;
+    const el = document.createElement('div');
+    el.className = 'particle heart';
+    if (color) el.style.color = color;
+    const size = 14 + Math.random() * 14;
+    el.style.left = (x - size/2) + 'px';
+    el.style.top  = (y - size/2) + 'px';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.setProperty('--dx', (Math.random()*120 - 60) + 'px');
+    el.style.setProperty('--dy', -(80 + Math.random()*80) + 'px');
+    el.style.setProperty('--rot', (Math.random()*60 - 30) + 'deg');
+    el.innerHTML = '<svg viewBox="0 0 32 32"><use href="#heart"/></svg>';
+    particleLayer.appendChild(el);
+    setTimeout(() => el.remove(), 1500);
+  }
+
+  function spawnSparkle(x, y) {
+    if (reducedMotion) return;
+    const el = document.createElement('div');
+    el.className = 'particle sparkle';
+    const size = 10 + Math.random() * 8;
+    el.style.left = (x - size/2) + 'px';
+    el.style.top  = (y - size/2) + 'px';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.setProperty('--dx', (Math.random()*80 - 40) + 'px');
+    el.style.setProperty('--dy', -(40 + Math.random()*40) + 'px');
+    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="currentColor"/></svg>';
+    particleLayer.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  }
+
+  function spawnFur(x, y, color = '#c2bec6') {
+    if (reducedMotion) return;
+    const el = document.createElement('div');
+    el.className = 'particle fur';
+    el.style.background = color;
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.setProperty('--dx', (Math.random()*120 - 60) + 'px');
+    el.style.setProperty('--dy', -(60 + Math.random()*60) + 'px');
+    particleLayer.appendChild(el);
+    setTimeout(() => el.remove(), 1700);
+  }
+
+  function burstHearts(x, y, count = 10) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => spawnHeart(x + (Math.random()*40-20), y + (Math.random()*20-10)), i * 50);
+    }
+  }
+
+  // ---------- Audio (Web Audio API, generated) ----------
+  let audioCtx = null;
+  let purrNodes = null;
+
+  function ensureAudio() {
+    if (!state.audio) return null;
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch { return null; }
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playMeow() {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    const now = ctx.currentTime;
+    o.frequency.setValueAtTime(620, now);
+    o.frequency.exponentialRampToValueAtTime(820, now + 0.12);
+    o.frequency.exponentialRampToValueAtTime(540, now + 0.35);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.18, now + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+    o.connect(g).connect(ctx.destination);
+    o.start(now);
+    o.stop(now + 0.5);
+  }
+
+  function playSparkle() {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    [880, 1320, 1760].forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(freq, now + i*0.06);
+      g.gain.setValueAtTime(0.0001, now + i*0.06);
+      g.gain.exponentialRampToValueAtTime(0.08, now + i*0.06 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.06 + 0.3);
+      o.connect(g).connect(ctx.destination);
+      o.start(now + i*0.06);
+      o.stop(now + i*0.06 + 0.35);
+    });
+  }
+
+  function startPurr() {
+    const ctx = ensureAudio(); if (!ctx) return;
+    if (purrNodes) return;
+    const o = ctx.createOscillator();
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    const g = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.value = 60;
+    lfo.frequency.value = 20;
+    lfoGain.gain.value = 18;
+    lfo.connect(lfoGain).connect(o.frequency);
+    g.gain.value = 0;
+    g.gain.linearRampToValueAtTime(0.04, ctx.currentTime + 0.3);
+    o.connect(g).connect(ctx.destination);
+    o.start(); lfo.start();
+    purrNodes = { o, lfo, g };
+  }
+  function stopPurr() {
+    if (!purrNodes || !audioCtx) return;
+    const { o, lfo, g } = purrNodes;
+    const now = audioCtx.currentTime;
+    g.gain.cancelScheduledValues(now);
+    g.gain.setValueAtTime(g.gain.value, now);
+    g.gain.linearRampToValueAtTime(0, now + 0.2);
+    o.stop(now + 0.3); lfo.stop(now + 0.3);
+    purrNodes = null;
+  }
+
+  function playPad() {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    [261.63, 329.63, 392, 523.25].forEach((f, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now + i*0.15);
+      g.gain.exponentialRampToValueAtTime(0.05, now + i*0.15 + 0.4);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.15 + 2.5);
+      o.connect(g).connect(ctx.destination);
+      o.start(now + i*0.15);
+      o.stop(now + i*0.15 + 2.6);
+    });
+  }
+
+  // ---------- Toggle audio ----------
+  function setAudio(on) {
+    state.audio = on;
+    saveState();
+    $('#audioOn').style.display  = on ? 'block' : 'none';
+    $('#audioOff').style.display = on ? 'none'  : 'block';
+    if (!on) { stopPurr(); }
+    else { ensureAudio(); }
+  }
+
+  // ---------- Opening ----------
+  $('#beginBtn').addEventListener('click', () => {
+    state.seen = true; saveState();
+    showScene('scene-hub');
+    refreshHub();
+    refreshLoveMeter();
+    refreshMemoryBadge();
+  });
+
+  // ---------- Hub: cat selection ----------
+  $$('.cat-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const cat = card.dataset.cat;
+      if (card.classList.contains('locked')) {
+        // tiny shake to indicate locked
+        card.animate(
+          [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }],
+          { duration: 250 }
+        );
+        return;
+      }
+      openCat(cat);
+    });
+  });
+
+  $('#backToHub').addEventListener('click', () => {
+    cleanupCatScene();
+    showScene('scene-hub');
+    refreshHub();
+  });
+
+  // ---------- Memory book ----------
+  $('#memoryBookBtn').addEventListener('click', openBook);
+  $('#closeBookBtn').addEventListener('click', () => {
+    // return to whatever was last meaningful — default to hub
+    showScene(lastMainScene);
+  });
+
+  let lastMainScene = 'scene-hub';
+  function rememberMain(id) { lastMainScene = id; }
+
+  function openBook() {
+    rememberMain(currentSceneId());
+    const pages = $('#bookPages');
+    pages.innerHTML = '';
+    const unlocked = Object.keys(MEMORIES).filter(k => state.memories[k]);
+    if (unlocked.length === 0) {
+      pages.innerHTML = '<div class="book-empty">no memories yet 💭<br/>play with a kitty to unlock one</div>';
+    } else {
+      unlocked.forEach(key => {
+        const m = MEMORIES[key];
+        const page = document.createElement('div');
+        page.className = 'book-page';
+        page.innerHTML = `
+          <div class="book-page-photo"><svg viewBox="0 0 200 220"><use href="#cat-${m.cat}"/></svg></div>
+          <div>
+            <div class="book-page-date">${m.date}</div>
+            <div class="book-page-text">${m.text}</div>
+          </div>
+        `;
+        pages.appendChild(page);
+      });
+    }
+    showScene('scene-book');
+  }
+
+  function currentSceneId() {
+    return SCENES.find(s => {
+      const el = document.getElementById(s);
+      return el && el.classList.contains('active');
+    }) || 'scene-hub';
+  }
+
+  // ---------- Polaroid popup ----------
+  let polaroidAfter = null;
+  function showPolaroid(key, after) {
+    const m = MEMORIES[key];
+    if (!m) { if (after) after(); return; }
+    polaroidAfter = after || null;
+    $('#polaroidPhoto').innerHTML = `<svg viewBox="0 0 200 220"><use href="#cat-${m.cat}"/></svg><div class="photo-overlay">${m.title}</div>`;
+    $('#polaroidDate').textContent = m.date;
+    $('#polaroidText').textContent = m.text;
+    showScene('scene-memory');
+    playSparkle();
+  }
+  $('#closePolaroidBtn').addEventListener('click', () => {
+    const cb = polaroidAfter; polaroidAfter = null;
+    if (cb) cb();
+    else showScene('scene-hub');
+  });
+
+  // ---------- Per-cat interactions ----------
+  let activeCat = null;
+  let cleanupFns = [];
+
+  function cleanupCatScene() {
+    stopPurr();
+    cleanupFns.forEach(fn => { try { fn(); } catch {} });
+    cleanupFns = [];
+    activeCat = null;
+    const big = $('#bigCat');
+    big.className = 'big-cat';
+    $('#yarnProp').hidden = true;
+    $('#fishProp').hidden = true;
+    $('#brushProp').hidden = true;
+    $('#miniProgressFill').style.width = '0%';
+  }
+
+  function openCat(catKey) {
+    cleanupCatScene();
+    activeCat = catKey;
+    const cfg = CATS[catKey];
+    $('#catStageTitle').textContent = cfg.name;
+    $('#catStageHint').textContent = cfg.hint;
+    $('#bigCatUse').setAttribute('href', `#cat-${catKey}`);
+    showScene('scene-cat');
+    setTimeout(() => setupGame(catKey), 60);
+  }
+
+  function setupGame(catKey) {
+    const cfg = CATS[catKey];
+    switch (cfg.game) {
+      case 'pet':   return setupPet();
+      case 'feed':  return setupFeed();
+      case 'yarn':  return setupYarn();
+      case 'brush': return setupBrush();
+      case 'luna':  return setupLuna();
+    }
+  }
+
+  // -- Helpers for per-cat games --
+  function getRect(el) { return el.getBoundingClientRect(); }
+  function setProgress(p) {
+    $('#miniProgressFill').style.width = clamp(p, 0, 100) + '%';
+  }
+
+  function completeCat(catKey, opts = {}) {
+    if (state.met[catKey]) {
+      // already done — just go back to hub
+      cleanupCatScene();
+      showScene('scene-hub');
+      refreshHub();
+      return;
+    }
+    state.met[catKey] = true;
+    if (MEMORIES[catKey]) state.memories[catKey] = true;
+    saveState();
+    refreshLoveMeter(catKey);
+    refreshMemoryBadge();
+
+    const stage = $('#catStageArea');
+    const r = getRect(stage);
+    burstHearts(r.left + r.width/2, r.top + r.height/2, 14);
+    playSparkle();
+
+    setTimeout(() => {
+      if (catKey === 'luna') {
+        // Luna goes straight to final scene
+        cleanupCatScene();
+        showScene('scene-final');
+        runFinale();
+      } else if (MEMORIES[catKey]) {
+        showPolaroid(catKey, () => {
+          cleanupCatScene();
+          showScene('scene-hub');
+          refreshHub();
+        });
+      } else {
+        cleanupCatScene();
+        showScene('scene-hub');
+        refreshHub();
+      }
+    }, opts.delay ?? 900);
+  }
+
+  // ---- Game 1: Mila — pet & purr ----
+  function setupPet() {
+    const big = $('#bigCat');
+    setProgress(0);
+    let love = 0;
+    let holding = false;
+    let interval = null;
+    let purrTimer = null;
+
+    const onDown = (e) => {
+      e.preventDefault();
+      holding = true;
+      big.classList.add('purring', 'eyes-closed');
+      startPurr();
+      const pt = (e.touches ? e.touches[0] : e);
+      spawnHeart(pt.clientX, pt.clientY);
+      interval = setInterval(() => {
+        love += 4;
+        setProgress(love);
+        const rect = getRect(big);
+        spawnHeart(rect.left + rect.width/2 + (Math.random()*60-30), rect.top + 40);
+        if (love >= 100) {
+          clearInterval(interval); interval = null;
+          stopPurr();
+          big.classList.remove('purring');
+          completeCat('mila');
+        }
+      }, 220);
+    };
+    const onUp = () => {
+      if (!holding) return;
+      holding = false;
+      big.classList.remove('purring', 'eyes-closed');
+      stopPurr();
+      if (interval) { clearInterval(interval); interval = null; }
+    };
+
+    big.addEventListener('pointerdown', onDown, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+
+    cleanupFns.push(() => {
+      big.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      if (interval) clearInterval(interval);
+      if (purrTimer) clearTimeout(purrTimer);
+      stopPurr();
+    });
+  }
+
+  // ---- Game 2: Gurpa — drag fish to mouth ----
+  function setupFeed() {
+    const big = $('#bigCat');
+    const fish = $('#fishProp');
+    fish.hidden = false;
+    setProgress(0);
+    let fed = 0;
+    const needed = 3;
+
+    function placeFish() {
+      const stage = $('#catStageArea');
+      const sr = getRect(stage);
+      // Random corner, bottom area
+      const side = Math.random() < 0.5 ? 'left' : 'right';
+      fish.style.left = (side === 'left' ? 24 : sr.width - 100) + 'px';
+      fish.style.top  = (sr.height - 90) + 'px';
+      fish.style.right = 'auto';
+      fish.style.bottom = 'auto';
+      fish.style.transform = '';
+      fish.style.opacity = '1';
+    }
+    placeFish();
+
+    let drag = null;
+    const onDown = (e) => {
+      e.preventDefault();
+      const pt = e.touches ? e.touches[0] : e;
+      const r = getRect(fish);
+      drag = { dx: pt.clientX - r.left, dy: pt.clientY - r.top };
+      fish.classList.add('dragging');
+      fish.setPointerCapture?.(e.pointerId);
+    };
+    const onMove = (e) => {
+      if (!drag) return;
+      e.preventDefault();
+      const pt = e.touches ? e.touches[0] : e;
+      const stage = $('#catStageArea');
+      const sr = getRect(stage);
+      const x = pt.clientX - sr.left - drag.dx;
+      const y = pt.clientY - sr.top  - drag.dy;
+      fish.style.left = x + 'px';
+      fish.style.top  = y + 'px';
+    };
+    const onUp = (e) => {
+      if (!drag) return;
+      drag = null;
+      fish.classList.remove('dragging');
+      // Check overlap with cat mouth area
+      const fr = getRect(fish);
+      const br = getRect(big);
+      const fishCx = fr.left + fr.width/2;
+      const fishCy = fr.top + fr.height/2;
+      const mouthX = br.left + br.width/2;
+      const mouthY = br.top + br.height * 0.55;
+      if (dist(fishCx, fishCy, mouthX, mouthY) < 70) {
+        // Munch!
+        fed++;
+        fish.style.opacity = '0';
+        big.classList.add('bounce');
+        setTimeout(() => big.classList.remove('bounce'), 500);
+        spawnHeart(mouthX, mouthY);
+        spawnHeart(mouthX-10, mouthY-10);
+        playMeow();
+        setProgress((fed / needed) * 100);
+        if (fed >= needed) {
+          completeCat('gurpa');
+        } else {
+          setTimeout(placeFish, 400);
+        }
+      } else {
+        // Snap back
+        fish.style.transition = 'left 0.3s, top 0.3s';
+        placeFish();
+        setTimeout(() => fish.style.transition = '', 350);
+      }
+    };
+
+    fish.addEventListener('pointerdown', onDown, { passive: false });
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+
+    cleanupFns.push(() => {
+      fish.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    });
+  }
+
+  // ---- Game 3: Pamo — yarn chase ----
+  function setupYarn() {
+    const big = $('#bigCat');
+    const yarn = $('#yarnProp');
+    yarn.hidden = false;
+    setProgress(0);
+    let pounces = 0;
+    const needed = 3;
+    let drag = null;
+    let isMoving = false;
+    let stopTimer = null;
+
+    function place(x, y) {
+      const stage = $('#catStageArea');
+      const sr = getRect(stage);
+      yarn.style.left = clamp(x, 0, sr.width - 70) + 'px';
+      yarn.style.top  = clamp(y, 0, sr.height - 70) + 'px';
+      yarn.style.right = 'auto';
+      yarn.style.bottom = 'auto';
+    }
+    const stage = $('#catStageArea');
+    const sr0 = getRect(stage);
+    place(sr0.width - 90, sr0.height - 90);
+
+    function trackYarn() {
+      // Subtle tilt toward yarn — CSS can't reach into <use> shadow tree
+      // for individual head rotation, so we tilt the whole cat slightly.
+      const br = getRect(big);
+      const yr = getRect(yarn);
+      const cx = br.left + br.width/2;
+      const dx = yr.left + yr.width/2 - cx;
+      const tilt = clamp(dx * 0.04, -6, 6);
+      big.style.transform = `rotate(${tilt}deg) translateY(-2px)`;
+      big.classList.add('happy');
+    }
+
+    function pounceIfStill() {
+      if (!isMoving) return;
+      isMoving = false;
+      // Cat pounces toward yarn
+      big.classList.add('bounce');
+      setTimeout(() => big.classList.remove('bounce'), 500);
+      const yr = getRect(yarn);
+      spawnHeart(yr.left + yr.width/2, yr.top + yr.height/2);
+      spawnSparkle(yr.left + yr.width/2 + 12, yr.top + 6);
+      pounces++;
+      setProgress((pounces / needed) * 100);
+      playMeow();
+      if (pounces >= needed) {
+        big.classList.remove('happy');
+        completeCat('pamo');
+      }
+    }
+
+    const onDown = (e) => {
+      e.preventDefault();
+      const pt = e.touches ? e.touches[0] : e;
+      const r = getRect(yarn);
+      drag = { dx: pt.clientX - r.left, dy: pt.clientY - r.top };
+      yarn.classList.add('dragging');
+      isMoving = true;
+      yarn.setPointerCapture?.(e.pointerId);
+    };
+    const onMove = (e) => {
+      if (!drag) return;
+      e.preventDefault();
+      const pt = e.touches ? e.touches[0] : e;
+      const sr = getRect(stage);
+      place(pt.clientX - sr.left - drag.dx, pt.clientY - sr.top - drag.dy);
+      lastMove = Date.now();
+      isMoving = true;
+      trackYarn();
+      if (stopTimer) clearTimeout(stopTimer);
+      stopTimer = setTimeout(pounceIfStill, 280);
+    };
+    const onUp = () => {
+      if (!drag) return;
+      drag = null;
+      yarn.classList.remove('dragging');
+      if (stopTimer) clearTimeout(stopTimer);
+      stopTimer = setTimeout(pounceIfStill, 200);
+    };
+
+    yarn.addEventListener('pointerdown', onDown, { passive: false });
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+
+    cleanupFns.push(() => {
+      yarn.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      if (stopTimer) clearTimeout(stopTimer);
+      big.style.transform = '';
+      big.classList.remove('happy');
+    });
+  }
+
+  // ---- Game 4: Mica — brushing ----
+  function setupBrush() {
+    const big = $('#bigCat');
+    const brush = $('#brushProp');
+    brush.hidden = false;
+    setProgress(0);
+    let love = 0;
+    let drag = null;
+    let lastFur = 0;
+
+    const stage = $('#catStageArea');
+    const sr0 = getRect(stage);
+    brush.style.left = (sr0.width - 90) + 'px';
+    brush.style.top  = (sr0.height - 90) + 'px';
+    brush.style.right = 'auto';
+    brush.style.bottom = 'auto';
+
+    const onDown = (e) => {
+      e.preventDefault();
+      const pt = e.touches ? e.touches[0] : e;
+      const r = getRect(brush);
+      drag = { dx: pt.clientX - r.left, dy: pt.clientY - r.top };
+      brush.classList.add('dragging');
+      brush.setPointerCapture?.(e.pointerId);
+    };
+    const onMove = (e) => {
+      if (!drag) return;
+      e.preventDefault();
+      const pt = e.touches ? e.touches[0] : e;
+      const sr = getRect(stage);
+      brush.style.left = (pt.clientX - sr.left - drag.dx) + 'px';
+      brush.style.top  = (pt.clientY - sr.top  - drag.dy) + 'px';
+
+      // Check overlap with cat body
+      const br = getRect(big);
+      const ber = getRect(brush);
+      const overlap = !(ber.right < br.left || ber.left > br.right || ber.bottom < br.top || ber.top > br.bottom);
+      if (overlap) {
+        const now = Date.now();
+        if (now - lastFur > 90) {
+          lastFur = now;
+          love += 3;
+          setProgress(love);
+          const fx = ber.left + ber.width/2 + (Math.random()*40-20);
+          const fy = ber.top  + ber.height/2;
+          spawnFur(fx, fy, '#d6d2da');
+          if (Math.random() < 0.4) spawnHeart(fx, fy);
+          big.classList.add('happy-stretch');
+          setTimeout(() => big.classList.remove('happy-stretch'), 1200);
+          if (love >= 100) {
+            completeCat('mica');
+          }
+        }
+      }
+    };
+    const onUp = () => {
+      if (!drag) return;
+      drag = null;
+      brush.classList.remove('dragging');
+    };
+
+    brush.addEventListener('pointerdown', onDown, { passive: false });
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+
+    cleanupFns.push(() => {
+      brush.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    });
+  }
+
+  // ---- Game 5: Luna — heart finale ----
+  function setupLuna() {
+    const big = $('#bigCat');
+    setProgress(0);
+    let love = 0;
+    big.classList.add('heart-pulse');
+
+    const onDown = (e) => {
+      e.preventDefault();
+      const pt = e.touches ? e.touches[0] : e;
+      love += 18;
+      setProgress(love);
+      spawnHeart(pt.clientX, pt.clientY, '#FF6B8B');
+      spawnHeart(pt.clientX + 10, pt.clientY - 10, '#FF9DB5');
+      spawnSparkle(pt.clientX - 10, pt.clientY + 10);
+      playSparkle();
+      if (love >= 100) {
+        // Big finale moment
+        big.style.transition = 'transform 1.5s cubic-bezier(.6,-0.2,.3,1.4)';
+        big.style.transform = 'scale(8)';
+        const heart = big.querySelector('.heart-marking');
+        if (heart) {
+          heart.style.transition = 'transform 1.4s ease-in, filter 1.4s';
+          heart.style.transform = 'scale(1.4)';
+          heart.style.filter = 'drop-shadow(0 0 40px #FF6B8B)';
+        }
+        setTimeout(() => completeCat('luna', { delay: 0 }), 1400);
+      }
+    };
+    big.addEventListener('pointerdown', onDown, { passive: false });
+    cleanupFns.push(() => {
+      big.removeEventListener('pointerdown', onDown);
+      big.classList.remove('heart-pulse');
+      big.style.transform = '';
+      big.style.transition = '';
+      const heart = big.querySelector('.heart-marking');
+      if (heart) { heart.style.transform = ''; heart.style.filter = ''; heart.style.transition = ''; }
+    });
+  }
+
+  // ---------- Finale ----------
+  function runFinale() {
+    // Update days counter
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const start = new Date(ANNIVERSARY_START); start.setHours(0,0,0,0);
+    const ms = today - start;
+    const days = Math.max(0, Math.round(ms / (1000 * 60 * 60 * 24)));
+    const el = $('#dayCount');
+    el.textContent = '0';
+    // Animate counter
+    const dur = 1200;
+    const t0 = performance.now();
+    function step(t) {
+      const p = clamp((t - t0) / dur, 0, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * days);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = days;
+    }
+    requestAnimationFrame(step);
+
+    // Confetti + hearts
+    playPad();
+    setTimeout(playSparkle, 600);
+    const colors = ['#FF6B8B', '#FFB088', '#F2C94C', '#C77DFF', '#7EC8E3', '#FAF6F0'];
+    for (let i = 0; i < 60; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random()*100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.setProperty('--dx', (Math.random()*200-100) + 'px');
+        c.style.animationDuration = (3 + Math.random()*2) + 's';
+        particleLayer.appendChild(c);
+        setTimeout(() => c.remove(), 5500);
+      }, i * 80);
+    }
+    // Heart shower
+    if (!reducedMotion) {
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => spawnHeart(Math.random()*window.innerWidth, window.innerHeight - 40), 800 + i*120);
+      }
+    }
+  }
+
+  $('#replayHubBtn').addEventListener('click', () => {
+    showScene('scene-hub');
+    refreshHub();
+  });
+  $('#replayAllBtn').addEventListener('click', () => {
+    if (!confirm('start over from the beginning? your memories stay saved 🤍')) return;
+    state.met = { ...defaultState.met };
+    // keep memories unlocked so the book stays full
+    state.seen = false;
+    saveState();
+    refreshLoveMeter();
+    refreshHub();
+    showScene('scene-opening', { keepTopBar: false });
+  });
+
+  // ---------- Audio toggle ----------
+  $('#audioToggle').addEventListener('click', () => setAudio(!state.audio));
+
+  // ---------- Boot ----------
+  function boot() {
+    setAudio(state.audio);
+    refreshLoveMeter();
+    refreshMemoryBadge();
+    refreshHub();
+    if (state.seen) {
+      // Skip opening for returning visitors
+      if (state.met.luna) {
+        // Player completed — show hub by default (final is reachable via Luna replay)
+        showScene('scene-hub');
+      } else {
+        showScene('scene-hub');
+      }
+    } else {
+      showScene('scene-opening', { keepTopBar: false });
+    }
+  }
+
+  // Prevent context menu / long-press menus on touch
+  document.addEventListener('contextmenu', (e) => {
+    if (e.target.closest('.cat-stage-area, .cat-card, .big-cat, .prop')) e.preventDefault();
+  });
+
+  boot();
+})();
+
+</script>
 </body>
 </html>
