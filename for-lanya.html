@@ -476,7 +476,9 @@ button:focus-visible {
   -webkit-tap-highlight-color: rgba(255, 107, 139, 0.15);
   font-family: inherit;
 }
-.cat-card > * { pointer-events: none; }
+.cat-card,
+.cat-card:not(:disabled) { pointer-events: auto !important; }
+.cat-card * { pointer-events: none !important; }
 .cat-card:active { transform: scale(0.94); }
 .cat-card:hover  { background: rgba(255, 255, 255, 0.95); box-shadow: var(--shadow-pop); }
 .cat-card svg {
@@ -1111,377 +1113,247 @@ button:focus-visible {
            viewBox 0 0 200 220.  Each cat shares the same fluffy silhouette.
            ============================================================= -->
 
-      <!-- Mila: sealpoint Ragdoll - cream body, dark face mask + ears + tail, blue eyes -->
+            <!-- Mila: cream sealpoint Ragdoll - dark face mask + ears, blue eyes -->
       <symbol id="cat-mila" viewBox="0 0 200 220">
-        <!-- TAIL: cream with dark tip -->
+        <!-- Tail: single plumed curve, cream with dark tip -->
         <g class="tail-group">
-          <circle cx="190" cy="100" r="14" fill="#3a2e2a"/>
-          <circle cx="195" cy="118" r="12" fill="#3a2e2a"/>
-          <path class="tail" d="M170 168 C 198 150, 205 115, 195 95 C 188 82, 175 84, 170 96 C 168 112, 174 128, 176 145 C 174 155, 175 163, 170 170 Z" fill="#F5E6D3"/>
-          <ellipse cx="190" cy="105" rx="14" ry="22" fill="#3a2e2a" opacity="0.85" transform="rotate(-15 190 105)"/>
+          <path class="tail" d="M 160 178 C 198 168, 208 130, 198 90 C 192 76, 172 76, 168 92 C 165 110, 172 130, 176 148 C 174 162, 172 175, 165 180 Z" fill="#F5E6D3"/>
+          <path d="M 192 85 C 200 95, 202 110, 195 118 C 188 115, 185 100, 192 85 Z" fill="#3a2e2a"/>
         </g>
-        <!-- BODY fluff halo -->
-        <g fill="#F5E6D3">
-          <circle cx="36" cy="155" r="14"/>
-          <circle cx="30" cy="182" r="15"/>
-          <circle cx="40" cy="208" r="15"/>
-          <circle cx="68" cy="220" r="14"/>
-          <circle cx="132" cy="220" r="14"/>
-          <circle cx="160" cy="208" r="15"/>
-          <circle cx="170" cy="182" r="15"/>
-          <circle cx="164" cy="155" r="14"/>
-        </g>
-        <!-- BODY main -->
-        <path class="body" d="M 100 118 C 68 118, 44 138, 42 168 C 40 198, 66 220, 100 220 C 134 220, 160 198, 158 168 C 156 138, 132 118, 100 118 Z" fill="#F5E6D3"/>
-        <!-- PAWS -->
-        <ellipse class="paw" cx="78" cy="215" rx="19" ry="11" fill="#F5E6D3"/>
-        <ellipse class="paw" cx="122" cy="215" rx="19" ry="11" fill="#F5E6D3"/>
-        <ellipse cx="78" cy="217" rx="14" ry="8" fill="#3a2e2a" opacity="0.4"/>
-        <ellipse cx="122" cy="217" rx="14" ry="8" fill="#3a2e2a" opacity="0.4"/>
-        <!-- HEAD GROUP (animates) -->
+        <!-- Body: smooth chubby egg -->
+        <path class="body" d="M 100 125 C 60 125, 35 155, 35 188 C 35 215, 65 222, 100 222 C 135 222, 165 215, 165 188 C 165 155, 140 125, 100 125 Z" fill="#F5E6D3"/>
+        <!-- Subtle white chest tuft -->
+        <ellipse cx="100" cy="195" rx="26" ry="20" fill="#FAF6F0" opacity="0.6"/>
+        <!-- Paws -->
+        <ellipse cx="80" cy="220" rx="14" ry="8" fill="#F5E6D3"/>
+        <ellipse cx="120" cy="220" rx="14" ry="8" fill="#F5E6D3"/>
+        <ellipse cx="80" cy="222" rx="10" ry="5" fill="#3a2e2a" opacity="0.35"/>
+        <ellipse cx="120" cy="222" rx="10" ry="5" fill="#3a2e2a" opacity="0.35"/>
+        <!-- Head group -->
         <g class="head-group">
-          <!-- Cheek ruff fluff -->
-          <g fill="#F5E6D3">
-            <circle cx="42" cy="98" r="14"/>
-            <circle cx="38" cy="118" r="13"/>
-            <circle cx="48" cy="138" r="12"/>
-            <circle cx="158" cy="98" r="14"/>
-            <circle cx="162" cy="118" r="13"/>
-            <circle cx="152" cy="138" r="12"/>
-          </g>
-          <!-- Ears (dark sealpoint) -->
-          <path class="ear ear-left" d="M 56 76 L 68 28 L 92 66 Z" fill="#3a2e2a"/>
-          <path class="ear ear-right" d="M 144 76 L 132 28 L 108 66 Z" fill="#3a2e2a"/>
+          <!-- Ears -->
+          <path class="ear ear-left" d="M 56 78 L 72 28 L 92 70 Z" fill="#3a2e2a"/>
+          <path class="ear ear-right" d="M 144 78 L 128 28 L 108 70 Z" fill="#3a2e2a"/>
           <!-- Inner ear -->
-          <path d="M 64 60 L 71 38 L 82 62 Z" fill="#E89DAA" opacity="0.7"/>
-          <path d="M 136 60 L 129 38 L 118 62 Z" fill="#E89DAA" opacity="0.7"/>
-          <!-- Ear tufts -->
-          <path d="M 66 28 L 71 16 L 75 25 Z" fill="#3a2e2a"/>
-          <path d="M 134 28 L 129 16 L 125 25 Z" fill="#3a2e2a"/>
-          <path d="M 60 36 L 56 22 L 64 30 Z" fill="#3a2e2a"/>
-          <path d="M 140 36 L 144 22 L 136 30 Z" fill="#3a2e2a"/>
-          <!-- HEAD (cream) -->
-          <circle class="head" cx="100" cy="100" r="50" fill="#F5E6D3"/>
-          <!-- FACE MASK (sealpoint dark) -->
+          <path d="M 68 62 L 76 42 L 86 64 Z" fill="#E89DAA" opacity="0.7"/>
+          <path d="M 132 62 L 124 42 L 114 64 Z" fill="#E89DAA" opacity="0.7"/>
+          <!-- Head -->
+          <circle class="head" cx="100" cy="100" r="55" fill="#F5E6D3"/>
+          <!-- Sealpoint face mask -->
           <g class="face-mask">
-            <ellipse cx="100" cy="100" rx="42" ry="36" fill="#3a2e2a" opacity="0.78"/>
-            <ellipse cx="100" cy="100" rx="38" ry="32" fill="#2a201d" opacity="0.5"/>
+            <ellipse cx="100" cy="105" rx="42" ry="35" fill="#3a2e2a" opacity="0.85"/>
+            <ellipse cx="100" cy="108" rx="36" ry="28" fill="#2a201d" opacity="0.4"/>
           </g>
         </g>
-        <!-- EYES (baby blue) -->
+        <!-- Eyes (big baby blue) -->
         <g class="eyes">
-          <ellipse cx="82" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="118" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="82" cy="102" rx="8" ry="11" fill="#7EC8E3"/>
-          <ellipse cx="118" cy="102" rx="8" ry="11" fill="#7EC8E3"/>
-          <ellipse cx="82" cy="105" rx="3" ry="6" fill="#0e2336"/>
-          <ellipse cx="118" cy="105" rx="3" ry="6" fill="#0e2336"/>
-          <circle cx="79" cy="98" r="2" fill="#fff"/>
-          <circle cx="115" cy="98" r="2" fill="#fff"/>
+          <ellipse cx="82" cy="100" rx="13" ry="15" fill="#fff"/>
+          <ellipse cx="118" cy="100" rx="13" ry="15" fill="#fff"/>
+          <circle cx="82" cy="102" r="9" fill="#7EC8E3"/>
+          <circle cx="118" cy="102" r="9" fill="#7EC8E3"/>
+          <ellipse cx="82" cy="104" rx="3" ry="6" fill="#0e2336"/>
+          <ellipse cx="118" cy="104" rx="3" ry="6" fill="#0e2336"/>
+          <circle cx="79" cy="98" r="2.6" fill="#fff"/>
+          <circle cx="115" cy="98" r="2.6" fill="#fff"/>
         </g>
-        <!-- NOSE + MOUTH -->
-        <path class="nose" d="M 96 123 Q 100 127 104 123 Q 102 129 100 129 Q 98 129 96 123 Z" fill="#D88B9A"/>
-        <path class="mouth" d="M 100 129 Q 95 136 88 134 M 100 129 Q 105 136 112 134" stroke="#1c1a1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Nose + mouth -->
+        <path class="nose" d="M 96 125 Q 100 131 104 125 Q 102 132 100 132 Q 98 132 96 125 Z" fill="#D88B9A"/>
+        <path class="mouth" d="M 100 132 Q 95 140 88 137 M 100 132 Q 105 140 112 137" stroke="#1c1a1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
         <!-- Whiskers -->
-        <g stroke="#1c1a1f" stroke-width="1" stroke-linecap="round" opacity="0.5">
-          <line x1="56" y1="122" x2="30" y2="120"/>
-          <line x1="56" y1="128" x2="30" y2="130"/>
-          <line x1="144" y1="122" x2="170" y2="120"/>
-          <line x1="144" y1="128" x2="170" y2="130"/>
+        <g stroke="#1c1a1f" stroke-width="1" stroke-linecap="round" opacity="0.45">
+          <line x1="56" y1="124" x2="30" y2="121"/>
+          <line x1="56" y1="131" x2="30" y2="133"/>
+          <line x1="144" y1="124" x2="170" y2="121"/>
+          <line x1="144" y1="131" x2="170" y2="133"/>
         </g>
-        <!-- Closed-eye overlay -->
+        <!-- Closed eyes overlay -->
         <g class="eyes-closed" opacity="0">
-          <path d="M 72 102 Q 82 96 92 102" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <path d="M 108 102 Q 118 96 128 102" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 70 104 Q 82 98 94 104" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 106 104 Q 118 98 130 104" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
         </g>
       </symbol>
 
-      <!-- Gurpa: dark grey longhair, yellow eyes -->
+      <!-- Gurpa: solid dark grey longhair, yellow eyes -->
       <symbol id="cat-gurpa" viewBox="0 0 200 220">
         <g class="tail-group">
-          <circle cx="190" cy="100" r="14" fill="#5a565e"/>
-          <circle cx="195" cy="118" r="12" fill="#5a565e"/>
-          <path class="tail" d="M170 168 C 198 150, 205 115, 195 95 C 188 82, 175 84, 170 96 C 168 112, 174 128, 176 145 C 174 155, 175 163, 170 170 Z" fill="#5a565e"/>
+          <path class="tail" d="M 160 178 C 198 168, 208 130, 198 90 C 192 76, 172 76, 168 92 C 165 110, 172 130, 176 148 C 174 162, 172 175, 165 180 Z" fill="#5a565e"/>
         </g>
-        <g fill="#5a565e">
-          <circle cx="36" cy="155" r="14"/>
-          <circle cx="30" cy="182" r="15"/>
-          <circle cx="40" cy="208" r="15"/>
-          <circle cx="68" cy="220" r="14"/>
-          <circle cx="132" cy="220" r="14"/>
-          <circle cx="160" cy="208" r="15"/>
-          <circle cx="170" cy="182" r="15"/>
-          <circle cx="164" cy="155" r="14"/>
-        </g>
-        <path class="body" d="M 100 118 C 68 118, 44 138, 42 168 C 40 198, 66 220, 100 220 C 134 220, 160 198, 158 168 C 156 138, 132 118, 100 118 Z" fill="#5a565e"/>
-        <!-- Subtle darker shading -->
-        <ellipse cx="100" cy="200" rx="40" ry="22" fill="#3f3c44" opacity="0.4"/>
-        <ellipse class="paw" cx="78" cy="215" rx="19" ry="11" fill="#5a565e"/>
-        <ellipse class="paw" cx="122" cy="215" rx="19" ry="11" fill="#5a565e"/>
+        <path class="body" d="M 100 125 C 60 125, 35 155, 35 188 C 35 215, 65 222, 100 222 C 135 222, 165 215, 165 188 C 165 155, 140 125, 100 125 Z" fill="#5a565e"/>
+        <!-- Slightly darker shading on belly -->
+        <ellipse cx="100" cy="200" rx="40" ry="18" fill="#3f3c44" opacity="0.4"/>
+        <ellipse cx="80" cy="220" rx="14" ry="8" fill="#5a565e"/>
+        <ellipse cx="120" cy="220" rx="14" ry="8" fill="#5a565e"/>
         <g class="head-group">
-          <g fill="#5a565e">
-            <circle cx="42" cy="98" r="14"/>
-            <circle cx="38" cy="118" r="13"/>
-            <circle cx="48" cy="138" r="12"/>
-            <circle cx="158" cy="98" r="14"/>
-            <circle cx="162" cy="118" r="13"/>
-            <circle cx="152" cy="138" r="12"/>
-          </g>
-          <path class="ear ear-left" d="M 56 76 L 68 28 L 92 66 Z" fill="#5a565e"/>
-          <path class="ear ear-right" d="M 144 76 L 132 28 L 108 66 Z" fill="#5a565e"/>
-          <path d="M 64 60 L 71 38 L 82 62 Z" fill="#E89DAA" opacity="0.6"/>
-          <path d="M 136 60 L 129 38 L 118 62 Z" fill="#E89DAA" opacity="0.6"/>
-          <path d="M 66 28 L 71 16 L 75 25 Z" fill="#5a565e"/>
-          <path d="M 134 28 L 129 16 L 125 25 Z" fill="#5a565e"/>
-          <path d="M 60 36 L 56 22 L 64 30 Z" fill="#5a565e"/>
-          <path d="M 140 36 L 144 22 L 136 30 Z" fill="#5a565e"/>
-          <circle class="head" cx="100" cy="100" r="50" fill="#5a565e"/>
-          <!-- Subtle darker patch on top of head -->
-          <ellipse cx="100" cy="80" rx="38" ry="20" fill="#3f3c44" opacity="0.35"/>
+          <path class="ear ear-left" d="M 56 78 L 72 28 L 92 70 Z" fill="#5a565e"/>
+          <path class="ear ear-right" d="M 144 78 L 128 28 L 108 70 Z" fill="#5a565e"/>
+          <path d="M 68 62 L 76 42 L 86 64 Z" fill="#E89DAA" opacity="0.55"/>
+          <path d="M 132 62 L 124 42 L 114 64 Z" fill="#E89DAA" opacity="0.55"/>
+          <circle class="head" cx="100" cy="100" r="55" fill="#5a565e"/>
+          <!-- Subtle darker top of head -->
+          <ellipse cx="100" cy="80" rx="44" ry="22" fill="#3f3c44" opacity="0.3"/>
         </g>
         <g class="eyes">
-          <ellipse cx="82" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="118" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="82" cy="102" rx="8" ry="11" fill="#F2C94C"/>
-          <ellipse cx="118" cy="102" rx="8" ry="11" fill="#F2C94C"/>
-          <ellipse cx="82" cy="105" rx="2" ry="8" fill="#1f1a12"/>
-          <ellipse cx="118" cy="105" rx="2" ry="8" fill="#1f1a12"/>
-          <circle cx="79" cy="98" r="2" fill="#fff"/>
-          <circle cx="115" cy="98" r="2" fill="#fff"/>
+          <ellipse cx="82" cy="100" rx="13" ry="15" fill="#fff"/>
+          <ellipse cx="118" cy="100" rx="13" ry="15" fill="#fff"/>
+          <circle cx="82" cy="102" r="9" fill="#F2C94C"/>
+          <circle cx="118" cy="102" r="9" fill="#F2C94C"/>
+          <ellipse cx="82" cy="104" rx="2.2" ry="8" fill="#1f1a12"/>
+          <ellipse cx="118" cy="104" rx="2.2" ry="8" fill="#1f1a12"/>
+          <circle cx="79" cy="98" r="2.6" fill="#fff"/>
+          <circle cx="115" cy="98" r="2.6" fill="#fff"/>
         </g>
-        <path class="nose" d="M 96 123 Q 100 127 104 123 Q 102 129 100 129 Q 98 129 96 123 Z" fill="#2a1f24"/>
-        <path class="mouth" d="M 100 129 Q 95 136 88 134 M 100 129 Q 105 136 112 134" stroke="#1c1a1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <g stroke="#1c1a1f" stroke-width="1" stroke-linecap="round" opacity="0.55">
-          <line x1="56" y1="122" x2="30" y2="120"/>
-          <line x1="56" y1="128" x2="30" y2="130"/>
-          <line x1="144" y1="122" x2="170" y2="120"/>
-          <line x1="144" y1="128" x2="170" y2="130"/>
+        <path class="nose" d="M 96 125 Q 100 131 104 125 Q 102 132 100 132 Q 98 132 96 125 Z" fill="#2a1f24"/>
+        <path class="mouth" d="M 100 132 Q 95 140 88 137 M 100 132 Q 105 140 112 137" stroke="#1c1a1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <g stroke="#1c1a1f" stroke-width="1" stroke-linecap="round" opacity="0.5">
+          <line x1="56" y1="124" x2="30" y2="121"/>
+          <line x1="56" y1="131" x2="30" y2="133"/>
+          <line x1="144" y1="124" x2="170" y2="121"/>
+          <line x1="144" y1="131" x2="170" y2="133"/>
         </g>
         <g class="eyes-closed" opacity="0">
-          <path d="M 72 102 Q 82 96 92 102" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <path d="M 108 102 Q 118 96 128 102" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 70 104 Q 82 98 94 104" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 106 104 Q 118 98 130 104" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
         </g>
       </symbol>
 
-      <!-- Pamo: medium grey longhair with white V/blaze, yellow eyes -->
+      <!-- Pamo: medium grey with white V/blaze, yellow eyes -->
       <symbol id="cat-pamo" viewBox="0 0 200 220">
         <g class="tail-group">
-          <circle cx="190" cy="100" r="14" fill="#8a8690"/>
-          <circle cx="195" cy="118" r="12" fill="#8a8690"/>
-          <path class="tail" d="M170 168 C 198 150, 205 115, 195 95 C 188 82, 175 84, 170 96 C 168 112, 174 128, 176 145 C 174 155, 175 163, 170 170 Z" fill="#8a8690"/>
+          <path class="tail" d="M 160 178 C 198 168, 208 130, 198 90 C 192 76, 172 76, 168 92 C 165 110, 172 130, 176 148 C 174 162, 172 175, 165 180 Z" fill="#8a8690"/>
         </g>
-        <g fill="#8a8690">
-          <circle cx="36" cy="155" r="14"/>
-          <circle cx="30" cy="182" r="15"/>
-          <circle cx="40" cy="208" r="15"/>
-          <circle cx="68" cy="220" r="14"/>
-          <circle cx="132" cy="220" r="14"/>
-          <circle cx="160" cy="208" r="15"/>
-          <circle cx="170" cy="182" r="15"/>
-          <circle cx="164" cy="155" r="14"/>
-        </g>
-        <path class="body" d="M 100 118 C 68 118, 44 138, 42 168 C 40 198, 66 220, 100 220 C 134 220, 160 198, 158 168 C 156 138, 132 118, 100 118 Z" fill="#8a8690"/>
+        <path class="body" d="M 100 125 C 60 125, 35 155, 35 188 C 35 215, 65 222, 100 222 C 135 222, 165 215, 165 188 C 165 155, 140 125, 100 125 Z" fill="#8a8690"/>
         <!-- White chest -->
-        <path d="M 84 140 Q 100 155 116 140 Q 122 175 100 200 Q 78 175 84 140 Z" fill="#FAF6F0"/>
-        <ellipse class="paw" cx="78" cy="215" rx="19" ry="11" fill="#8a8690"/>
-        <ellipse class="paw" cx="122" cy="215" rx="19" ry="11" fill="#8a8690"/>
+        <path d="M 80 145 Q 100 170 120 145 Q 128 190 100 215 Q 72 190 80 145 Z" fill="#FAF6F0"/>
+        <ellipse cx="80" cy="220" rx="14" ry="8" fill="#8a8690"/>
+        <ellipse cx="120" cy="220" rx="14" ry="8" fill="#8a8690"/>
         <g class="head-group">
-          <g fill="#8a8690">
-            <circle cx="42" cy="98" r="14"/>
-            <circle cx="38" cy="118" r="13"/>
-            <circle cx="48" cy="138" r="12"/>
-            <circle cx="158" cy="98" r="14"/>
-            <circle cx="162" cy="118" r="13"/>
-            <circle cx="152" cy="138" r="12"/>
-          </g>
-          <path class="ear ear-left" d="M 56 76 L 68 28 L 92 66 Z" fill="#8a8690"/>
-          <path class="ear ear-right" d="M 144 76 L 132 28 L 108 66 Z" fill="#8a8690"/>
-          <path d="M 64 60 L 71 38 L 82 62 Z" fill="#E89DAA" opacity="0.65"/>
-          <path d="M 136 60 L 129 38 L 118 62 Z" fill="#E89DAA" opacity="0.65"/>
-          <path d="M 66 28 L 71 16 L 75 25 Z" fill="#8a8690"/>
-          <path d="M 134 28 L 129 16 L 125 25 Z" fill="#8a8690"/>
-          <path d="M 60 36 L 56 22 L 64 30 Z" fill="#8a8690"/>
-          <path d="M 140 36 L 144 22 L 136 30 Z" fill="#8a8690"/>
-          <circle class="head" cx="100" cy="100" r="50" fill="#8a8690"/>
+          <path class="ear ear-left" d="M 56 78 L 72 28 L 92 70 Z" fill="#8a8690"/>
+          <path class="ear ear-right" d="M 144 78 L 128 28 L 108 70 Z" fill="#8a8690"/>
+          <path d="M 68 62 L 76 42 L 86 64 Z" fill="#E89DAA" opacity="0.65"/>
+          <path d="M 132 62 L 124 42 L 114 64 Z" fill="#E89DAA" opacity="0.65"/>
+          <circle class="head" cx="100" cy="100" r="55" fill="#8a8690"/>
         </g>
-        <!-- WHITE V/BLAZE (chin up between the eyes) -->
+        <!-- White blaze - chin and stripe up between eyes -->
         <g class="v-marking">
-          <!-- Lower face (chin/muzzle white) -->
-          <path d="M 70 115 Q 85 150 100 150 Q 115 150 130 115 Q 122 138 100 138 Q 78 138 70 115 Z" fill="#FAF6F0"/>
-          <!-- Vertical blaze going up between eyes -->
-          <path d="M 94 60 Q 92 90 96 118 L 104 118 Q 108 90 106 60 Q 100 56 94 60 Z" fill="#FAF6F0"/>
+          <!-- Lower face white (chin + muzzle) -->
+          <path d="M 65 115 Q 80 150 100 152 Q 120 150 135 115 Q 125 142 100 142 Q 75 142 65 115 Z" fill="#FAF6F0"/>
+          <!-- Vertical blaze stripe -->
+          <path d="M 93 55 Q 90 90 96 120 L 104 120 Q 110 90 107 55 Q 100 50 93 55 Z" fill="#FAF6F0"/>
         </g>
         <g class="eyes">
-          <ellipse cx="82" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="118" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="82" cy="102" rx="8" ry="11" fill="#F2C94C"/>
-          <ellipse cx="118" cy="102" rx="8" ry="11" fill="#F2C94C"/>
-          <ellipse cx="82" cy="105" rx="2" ry="8" fill="#1f1a12"/>
-          <ellipse cx="118" cy="105" rx="2" ry="8" fill="#1f1a12"/>
-          <circle cx="79" cy="98" r="2" fill="#fff"/>
-          <circle cx="115" cy="98" r="2" fill="#fff"/>
+          <ellipse cx="82" cy="100" rx="13" ry="15" fill="#fff"/>
+          <ellipse cx="118" cy="100" rx="13" ry="15" fill="#fff"/>
+          <circle cx="82" cy="102" r="9" fill="#F2C94C"/>
+          <circle cx="118" cy="102" r="9" fill="#F2C94C"/>
+          <ellipse cx="82" cy="104" rx="2.2" ry="8" fill="#1f1a12"/>
+          <ellipse cx="118" cy="104" rx="2.2" ry="8" fill="#1f1a12"/>
+          <circle cx="79" cy="98" r="2.6" fill="#fff"/>
+          <circle cx="115" cy="98" r="2.6" fill="#fff"/>
         </g>
-        <path class="nose" d="M 96 123 Q 100 127 104 123 Q 102 129 100 129 Q 98 129 96 123 Z" fill="#D88B9A"/>
-        <path class="mouth" d="M 100 129 Q 95 136 88 134 M 100 129 Q 105 136 112 134" stroke="#3b333a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <g stroke="#3b333a" stroke-width="1" stroke-linecap="round" opacity="0.55">
-          <line x1="56" y1="122" x2="30" y2="120"/>
-          <line x1="56" y1="128" x2="30" y2="130"/>
-          <line x1="144" y1="122" x2="170" y2="120"/>
-          <line x1="144" y1="128" x2="170" y2="130"/>
+        <path class="nose" d="M 96 125 Q 100 131 104 125 Q 102 132 100 132 Q 98 132 96 125 Z" fill="#D88B9A"/>
+        <path class="mouth" d="M 100 132 Q 95 140 88 137 M 100 132 Q 105 140 112 137" stroke="#3b333a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <g stroke="#3b333a" stroke-width="1" stroke-linecap="round" opacity="0.5">
+          <line x1="56" y1="124" x2="30" y2="121"/>
+          <line x1="56" y1="131" x2="30" y2="133"/>
+          <line x1="144" y1="124" x2="170" y2="121"/>
+          <line x1="144" y1="131" x2="170" y2="133"/>
         </g>
         <g class="eyes-closed" opacity="0">
-          <path d="M 72 102 Q 82 96 92 102" stroke="#3b333a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <path d="M 108 102 Q 118 96 128 102" stroke="#3b333a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 70 104 Q 82 98 94 104" stroke="#3b333a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 106 104 Q 118 98 130 104" stroke="#3b333a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
         </g>
       </symbol>
 
       <!-- Mica: light grey longhair, yellow eyes -->
       <symbol id="cat-mica" viewBox="0 0 200 220">
         <g class="tail-group">
-          <circle cx="190" cy="100" r="14" fill="#a8a4ac"/>
-          <circle cx="195" cy="118" r="12" fill="#a8a4ac"/>
-          <path class="tail" d="M170 168 C 198 150, 205 115, 195 95 C 188 82, 175 84, 170 96 C 168 112, 174 128, 176 145 C 174 155, 175 163, 170 170 Z" fill="#a8a4ac"/>
+          <path class="tail" d="M 160 178 C 198 168, 208 130, 198 90 C 192 76, 172 76, 168 92 C 165 110, 172 130, 176 148 C 174 162, 172 175, 165 180 Z" fill="#a8a4ac"/>
         </g>
-        <g fill="#a8a4ac">
-          <circle cx="36" cy="155" r="14"/>
-          <circle cx="30" cy="182" r="15"/>
-          <circle cx="40" cy="208" r="15"/>
-          <circle cx="68" cy="220" r="14"/>
-          <circle cx="132" cy="220" r="14"/>
-          <circle cx="160" cy="208" r="15"/>
-          <circle cx="170" cy="182" r="15"/>
-          <circle cx="164" cy="155" r="14"/>
-        </g>
-        <path class="body" d="M 100 118 C 68 118, 44 138, 42 168 C 40 198, 66 220, 100 220 C 134 220, 160 198, 158 168 C 156 138, 132 118, 100 118 Z" fill="#a8a4ac"/>
+        <path class="body" d="M 100 125 C 60 125, 35 155, 35 188 C 35 215, 65 222, 100 222 C 135 222, 165 215, 165 188 C 165 155, 140 125, 100 125 Z" fill="#a8a4ac"/>
         <!-- Lighter belly -->
-        <ellipse cx="100" cy="195" rx="38" ry="22" fill="#c2bec6" opacity="0.6"/>
-        <ellipse class="paw" cx="78" cy="215" rx="19" ry="11" fill="#a8a4ac"/>
-        <ellipse class="paw" cx="122" cy="215" rx="19" ry="11" fill="#a8a4ac"/>
+        <ellipse cx="100" cy="198" rx="40" ry="22" fill="#c2bec6" opacity="0.65"/>
+        <ellipse cx="80" cy="220" rx="14" ry="8" fill="#a8a4ac"/>
+        <ellipse cx="120" cy="220" rx="14" ry="8" fill="#a8a4ac"/>
         <g class="head-group">
-          <g fill="#a8a4ac">
-            <circle cx="42" cy="98" r="14"/>
-            <circle cx="38" cy="118" r="13"/>
-            <circle cx="48" cy="138" r="12"/>
-            <circle cx="158" cy="98" r="14"/>
-            <circle cx="162" cy="118" r="13"/>
-            <circle cx="152" cy="138" r="12"/>
-          </g>
-          <path class="ear ear-left" d="M 56 76 L 68 28 L 92 66 Z" fill="#a8a4ac"/>
-          <path class="ear ear-right" d="M 144 76 L 132 28 L 108 66 Z" fill="#a8a4ac"/>
-          <path d="M 64 60 L 71 38 L 82 62 Z" fill="#E89DAA" opacity="0.65"/>
-          <path d="M 136 60 L 129 38 L 118 62 Z" fill="#E89DAA" opacity="0.65"/>
-          <path d="M 66 28 L 71 16 L 75 25 Z" fill="#a8a4ac"/>
-          <path d="M 134 28 L 129 16 L 125 25 Z" fill="#a8a4ac"/>
-          <path d="M 60 36 L 56 22 L 64 30 Z" fill="#a8a4ac"/>
-          <path d="M 140 36 L 144 22 L 136 30 Z" fill="#a8a4ac"/>
-          <circle class="head" cx="100" cy="100" r="50" fill="#a8a4ac"/>
-          <!-- Slightly lighter cheek areas -->
-          <ellipse cx="100" cy="120" rx="32" ry="14" fill="#c2bec6" opacity="0.5"/>
+          <path class="ear ear-left" d="M 56 78 L 72 28 L 92 70 Z" fill="#a8a4ac"/>
+          <path class="ear ear-right" d="M 144 78 L 128 28 L 108 70 Z" fill="#a8a4ac"/>
+          <path d="M 68 62 L 76 42 L 86 64 Z" fill="#E89DAA" opacity="0.65"/>
+          <path d="M 132 62 L 124 42 L 114 64 Z" fill="#E89DAA" opacity="0.65"/>
+          <circle class="head" cx="100" cy="100" r="55" fill="#a8a4ac"/>
+          <!-- Slightly lighter cheek area -->
+          <ellipse cx="100" cy="120" rx="36" ry="14" fill="#c2bec6" opacity="0.5"/>
         </g>
         <g class="eyes">
-          <ellipse cx="82" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="118" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="82" cy="102" rx="8" ry="11" fill="#F2C94C"/>
-          <ellipse cx="118" cy="102" rx="8" ry="11" fill="#F2C94C"/>
-          <ellipse cx="82" cy="105" rx="2" ry="8" fill="#1f1a12"/>
-          <ellipse cx="118" cy="105" rx="2" ry="8" fill="#1f1a12"/>
-          <circle cx="79" cy="98" r="2" fill="#fff"/>
-          <circle cx="115" cy="98" r="2" fill="#fff"/>
+          <ellipse cx="82" cy="100" rx="13" ry="15" fill="#fff"/>
+          <ellipse cx="118" cy="100" rx="13" ry="15" fill="#fff"/>
+          <circle cx="82" cy="102" r="9" fill="#F2C94C"/>
+          <circle cx="118" cy="102" r="9" fill="#F2C94C"/>
+          <ellipse cx="82" cy="104" rx="2.2" ry="8" fill="#1f1a12"/>
+          <ellipse cx="118" cy="104" rx="2.2" ry="8" fill="#1f1a12"/>
+          <circle cx="79" cy="98" r="2.6" fill="#fff"/>
+          <circle cx="115" cy="98" r="2.6" fill="#fff"/>
         </g>
-        <path class="nose" d="M 96 123 Q 100 127 104 123 Q 102 129 100 129 Q 98 129 96 123 Z" fill="#D88B9A"/>
-        <path class="mouth" d="M 100 129 Q 95 136 88 134 M 100 129 Q 105 136 112 134" stroke="#3b333a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <g stroke="#3b333a" stroke-width="1" stroke-linecap="round" opacity="0.5">
-          <line x1="56" y1="122" x2="30" y2="120"/>
-          <line x1="56" y1="128" x2="30" y2="130"/>
-          <line x1="144" y1="122" x2="170" y2="120"/>
-          <line x1="144" y1="128" x2="170" y2="130"/>
+        <path class="nose" d="M 96 125 Q 100 131 104 125 Q 102 132 100 132 Q 98 132 96 125 Z" fill="#D88B9A"/>
+        <path class="mouth" d="M 100 132 Q 95 140 88 137 M 100 132 Q 105 140 112 137" stroke="#3b333a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <g stroke="#3b333a" stroke-width="1" stroke-linecap="round" opacity="0.45">
+          <line x1="56" y1="124" x2="30" y2="121"/>
+          <line x1="56" y1="131" x2="30" y2="133"/>
+          <line x1="144" y1="124" x2="170" y2="121"/>
+          <line x1="144" y1="131" x2="170" y2="133"/>
         </g>
         <g class="eyes-closed" opacity="0">
-          <path d="M 72 102 Q 82 96 92 102" stroke="#3b333a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <path d="M 108 102 Q 118 96 128 102" stroke="#3b333a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 70 104 Q 82 98 94 104" stroke="#3b333a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 106 104 Q 118 98 130 104" stroke="#3b333a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
         </g>
       </symbol>
 
-      <!-- Luna: tuxedo - black body/cap, white face mask + chest + paws, yellow eyes -->
+      <!-- Luna: tuxedo - black body, white heart face + chest + paws, yellow eyes -->
       <symbol id="cat-luna" viewBox="0 0 200 220">
         <g class="tail-group">
-          <circle cx="190" cy="100" r="14" fill="#222024"/>
-          <circle cx="195" cy="118" r="12" fill="#222024"/>
-          <path class="tail" d="M170 168 C 198 150, 205 115, 195 95 C 188 82, 175 84, 170 96 C 168 112, 174 128, 176 145 C 174 155, 175 163, 170 170 Z" fill="#222024"/>
+          <path class="tail" d="M 160 178 C 198 168, 208 130, 198 90 C 192 76, 172 76, 168 92 C 165 110, 172 130, 176 148 C 174 162, 172 175, 165 180 Z" fill="#222024"/>
         </g>
-        <g fill="#222024">
-          <circle cx="36" cy="155" r="14"/>
-          <circle cx="30" cy="182" r="15"/>
-          <circle cx="40" cy="208" r="15"/>
-          <circle cx="68" cy="220" r="14"/>
-          <circle cx="132" cy="220" r="14"/>
-          <circle cx="160" cy="208" r="15"/>
-          <circle cx="170" cy="182" r="15"/>
-          <circle cx="164" cy="155" r="14"/>
-        </g>
-        <path class="body" d="M 100 118 C 68 118, 44 138, 42 168 C 40 198, 66 220, 100 220 C 134 220, 160 198, 158 168 C 156 138, 132 118, 100 118 Z" fill="#222024"/>
+        <path class="body" d="M 100 125 C 60 125, 35 155, 35 188 C 35 215, 65 222, 100 222 C 135 222, 165 215, 165 188 C 165 155, 140 125, 100 125 Z" fill="#222024"/>
         <!-- White chest -->
-        <path d="M 80 145 Q 100 170 120 145 Q 130 185 100 205 Q 70 185 80 145 Z" fill="#FAF6F0"/>
+        <path d="M 78 148 Q 100 175 122 148 Q 132 190 100 218 Q 68 190 78 148 Z" fill="#FAF6F0"/>
         <!-- White paws -->
-        <ellipse class="paw" cx="78" cy="215" rx="19" ry="11" fill="#FAF6F0"/>
-        <ellipse class="paw" cx="122" cy="215" rx="19" ry="11" fill="#FAF6F0"/>
+        <ellipse cx="80" cy="220" rx="14" ry="8" fill="#FAF6F0"/>
+        <ellipse cx="120" cy="220" rx="14" ry="8" fill="#FAF6F0"/>
         <g class="head-group">
-          <!-- Cheek ruff (white - lower face is white on Luna) -->
-          <g fill="#FAF6F0">
-            <circle cx="40" cy="120" r="13"/>
-            <circle cx="50" cy="138" r="12"/>
-            <circle cx="160" cy="120" r="13"/>
-            <circle cx="150" cy="138" r="12"/>
-          </g>
-          <!-- Upper ruff (black - top of head) -->
-          <g fill="#222024">
-            <circle cx="42" cy="98" r="14"/>
-            <circle cx="158" cy="98" r="14"/>
-          </g>
-          <!-- Ears (black cap) -->
-          <path class="ear ear-left" d="M 56 76 L 68 28 L 92 66 Z" fill="#222024"/>
-          <path class="ear ear-right" d="M 144 76 L 132 28 L 108 66 Z" fill="#222024"/>
-          <path d="M 64 60 L 71 38 L 82 62 Z" fill="#E89DAA" opacity="0.65"/>
-          <path d="M 136 60 L 129 38 L 118 62 Z" fill="#E89DAA" opacity="0.65"/>
-          <path d="M 66 28 L 71 16 L 75 25 Z" fill="#222024"/>
-          <path d="M 134 28 L 129 16 L 125 25 Z" fill="#222024"/>
-          <path d="M 60 36 L 56 22 L 64 30 Z" fill="#222024"/>
-          <path d="M 140 36 L 144 22 L 136 30 Z" fill="#222024"/>
-          <!-- HEAD (black base) -->
-          <circle class="head" cx="100" cy="100" r="50" fill="#222024"/>
-          <!-- HEART-SHAPED WHITE MASK (cheeks white, chin white, top stays black) -->
+          <path class="ear ear-left" d="M 56 78 L 72 28 L 92 70 Z" fill="#222024"/>
+          <path class="ear ear-right" d="M 144 78 L 128 28 L 108 70 Z" fill="#222024"/>
+          <path d="M 68 62 L 76 42 L 86 64 Z" fill="#E89DAA" opacity="0.6"/>
+          <path d="M 132 62 L 124 42 L 114 64 Z" fill="#E89DAA" opacity="0.6"/>
+          <circle class="head" cx="100" cy="100" r="55" fill="#222024"/>
+          <!-- Heart-shaped white face mask - lobes at cheeks, point at chin -->
           <g class="heart-marking">
-            <!-- Heart lobes at the cheeks, point at the chin -->
-            <path d="M 100 82
-                     C 88 70, 62 72, 58 96
-                     C 56 116, 80 138, 100 150
-                     C 120 138, 144 116, 142 96
-                     C 138 72, 112 70, 100 82 Z" fill="#FAF6F0"/>
-            <!-- Chin extension -->
-            <path d="M 78 130 Q 100 160 122 130 Q 115 152 100 152 Q 85 152 78 130 Z" fill="#FAF6F0"/>
+            <path d="M 100 85
+                     C 88 72, 58 74, 56 100
+                     C 56 122, 80 142, 100 152
+                     C 120 142, 144 122, 144 100
+                     C 142 74, 112 72, 100 85 Z" fill="#FAF6F0"/>
           </g>
         </g>
         <g class="eyes">
-          <ellipse cx="82" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="118" cy="100" rx="11" ry="13" fill="#fff"/>
-          <ellipse cx="82" cy="102" rx="8" ry="11" fill="#F2C94C"/>
-          <ellipse cx="118" cy="102" rx="8" ry="11" fill="#F2C94C"/>
-          <ellipse cx="82" cy="105" rx="2" ry="8" fill="#1f1a12"/>
-          <ellipse cx="118" cy="105" rx="2" ry="8" fill="#1f1a12"/>
-          <circle cx="79" cy="98" r="2" fill="#fff"/>
-          <circle cx="115" cy="98" r="2" fill="#fff"/>
+          <ellipse cx="82" cy="100" rx="13" ry="15" fill="#fff"/>
+          <ellipse cx="118" cy="100" rx="13" ry="15" fill="#fff"/>
+          <circle cx="82" cy="102" r="9" fill="#F2C94C"/>
+          <circle cx="118" cy="102" r="9" fill="#F2C94C"/>
+          <ellipse cx="82" cy="104" rx="2.2" ry="8" fill="#1f1a12"/>
+          <ellipse cx="118" cy="104" rx="2.2" ry="8" fill="#1f1a12"/>
+          <circle cx="79" cy="98" r="2.6" fill="#fff"/>
+          <circle cx="115" cy="98" r="2.6" fill="#fff"/>
         </g>
-        <path class="nose" d="M 96 123 Q 100 127 104 123 Q 102 129 100 129 Q 98 129 96 123 Z" fill="#D88B9A"/>
-        <path class="mouth" d="M 100 129 Q 95 136 88 134 M 100 129 Q 105 136 112 134" stroke="#1c1a1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path class="nose" d="M 96 125 Q 100 131 104 125 Q 102 132 100 132 Q 98 132 96 125 Z" fill="#D88B9A"/>
+        <path class="mouth" d="M 100 132 Q 95 140 88 137 M 100 132 Q 105 140 112 137" stroke="#1c1a1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
         <g stroke="#1c1a1f" stroke-width="1" stroke-linecap="round" opacity="0.5">
-          <line x1="56" y1="122" x2="30" y2="120"/>
-          <line x1="56" y1="128" x2="30" y2="130"/>
-          <line x1="144" y1="122" x2="170" y2="120"/>
-          <line x1="144" y1="128" x2="170" y2="130"/>
+          <line x1="56" y1="124" x2="30" y2="121"/>
+          <line x1="56" y1="131" x2="30" y2="133"/>
+          <line x1="144" y1="124" x2="170" y2="121"/>
+          <line x1="144" y1="131" x2="170" y2="133"/>
         </g>
         <g class="eyes-closed" opacity="0">
-          <path d="M 72 102 Q 82 96 92 102" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <path d="M 108 102 Q 118 96 128 102" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 70 104 Q 82 98 94 104" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M 106 104 Q 118 98 130 104" stroke="#1c1a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
         </g>
       </symbol>
 
@@ -2022,19 +1894,22 @@ button:focus-visible {
   });
 
   // ---------- Hub: cat selection ----------
-  $$('.cat-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const cat = card.dataset.cat;
-      if (card.classList.contains('locked')) {
-        // tiny shake to indicate locked
+  // Event delegation on the document so taps work even if direct bindings fail.
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest && e.target.closest('.cat-card');
+    if (!card) return;
+    e.preventDefault();
+    const cat = card.dataset.cat;
+    if (card.classList.contains('locked')) {
+      try {
         card.animate(
           [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }],
           { duration: 250 }
         );
-        return;
-      }
-      openCat(cat);
-    });
+      } catch {}
+      return;
+    }
+    openCat(cat);
   });
 
   $('#backToHub').addEventListener('click', () => {
