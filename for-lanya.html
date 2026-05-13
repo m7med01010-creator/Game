@@ -1478,23 +1478,23 @@ button:focus-visible {
         <p class="hub-sub" id="hubSub">tap a kitty to say hi 🤍</p>
 
         <div class="cat-grid">
-          <button type="button" class="cat-card" data-cat="mila" aria-label="Mila">
+          <button type="button" class="cat-card" data-cat="mila" aria-label="Mila" onclick="window.tapCat&&window.tapCat('mila')" ontouchend="window.tapCat&&window.tapCat('mila')">
             <svg viewBox="0 0 200 220"><use href="#cat-mila"/></svg>
             <span class="cat-name">Mila</span>
           </button>
-          <button type="button" class="cat-card" data-cat="gurpa" aria-label="Gurpa">
+          <button type="button" class="cat-card" data-cat="gurpa" aria-label="Gurpa" onclick="window.tapCat&&window.tapCat('gurpa')" ontouchend="window.tapCat&&window.tapCat('gurpa')">
             <svg viewBox="0 0 200 220"><use href="#cat-gurpa"/></svg>
             <span class="cat-name">Gurpa</span>
           </button>
-          <button type="button" class="cat-card" data-cat="pamo" aria-label="Pamo">
+          <button type="button" class="cat-card" data-cat="pamo" aria-label="Pamo" onclick="window.tapCat&&window.tapCat('pamo')" ontouchend="window.tapCat&&window.tapCat('pamo')">
             <svg viewBox="0 0 200 220"><use href="#cat-pamo"/></svg>
             <span class="cat-name">Pamo</span>
           </button>
-          <button type="button" class="cat-card" data-cat="mica" aria-label="Mica">
+          <button type="button" class="cat-card" data-cat="mica" aria-label="Mica" onclick="window.tapCat&&window.tapCat('mica')" ontouchend="window.tapCat&&window.tapCat('mica')">
             <svg viewBox="0 0 200 220"><use href="#cat-mica"/></svg>
             <span class="cat-name">Mica</span>
           </button>
-          <button type="button" class="cat-card luna-card" data-cat="luna" aria-label="Luna (unlocks last)">
+          <button type="button" class="cat-card luna-card" data-cat="luna" aria-label="Luna (unlocks last)" onclick="window.tapCat&&window.tapCat('luna')" ontouchend="window.tapCat&&window.tapCat('luna')">
             <svg viewBox="0 0 200 220"><use href="#cat-luna"/></svg>
             <span class="cat-name">Luna</span>
             <span class="lock-hint">meet the others first</span>
@@ -1894,13 +1894,16 @@ button:focus-visible {
   });
 
   // ---------- Hub: cat selection ----------
-  // Event delegation on the document so taps work even if direct bindings fail.
-  document.addEventListener('click', (e) => {
-    const card = e.target.closest && e.target.closest('.cat-card');
-    if (!card) return;
-    e.preventDefault();
-    const cat = card.dataset.cat;
-    if (card.classList.contains('locked')) {
+  // Triple-redundant tap handling: inline onclick, document delegation, AND direct binding.
+  // tapCat is also exposed globally on window so inline onclick attributes can call it.
+  let _lastTap = 0;
+  function tapCat(catKey) {
+    // de-dupe rapid double-fires from onclick + ontouchend on the same gesture
+    const now = Date.now();
+    if (now - _lastTap < 350) return;
+    _lastTap = now;
+    const card = document.querySelector('.cat-card[data-cat="' + catKey + '"]');
+    if (card && card.classList.contains('locked')) {
       try {
         card.animate(
           [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }],
@@ -1909,7 +1912,19 @@ button:focus-visible {
       } catch {}
       return;
     }
-    openCat(cat);
+    openCat(catKey);
+  }
+  window.tapCat = tapCat;
+
+  // Backup #1: event delegation on the document
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest && e.target.closest('.cat-card');
+    if (!card) return;
+    tapCat(card.dataset.cat);
+  });
+  // Backup #2: direct binding on each card
+  $$('.cat-card').forEach(card => {
+    card.addEventListener('click', () => tapCat(card.dataset.cat));
   });
 
   $('#backToHub').addEventListener('click', () => {
