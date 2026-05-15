@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>a little secret · for Lanya</title>
+  <meta name="theme-color" content="#5a0c1a">
+  <meta name="description" content="happy four months, my favorite person.">
+  <meta property="og:title" content="a little secret">
+  <meta property="og:description" content="for you, gyani mn.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Italianno&family=Dancing+Script:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='75' font-size='90' text-anchor='middle'%3E%F0%9F%A4%8D%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- LOCK SCREEN                                    -->
+  <!-- ============================================== -->
+  <div id="lock-screen" class="lock-screen" role="dialog" aria-label="Enter passcode">
+    <div class="lock-bg-flowers" aria-hidden="true"></div>
+
+    <div class="lock-content">
+      <div class="lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="36" height="36">
+          <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z" fill="currentColor"/>
+        </svg>
+      </div>
+      <h1 class="lock-title">Welcome, Lanya <span class="heart">🤍</span></h1>
+      <p class="lock-subtitle">a little secret</p>
+
+      <div class="pin-dots" aria-label="Passcode progress">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p id="pin-hint" class="pin-hint">enter the 4-digit code</p>
+
+      <div class="pin-pad" role="group" aria-label="Number pad">
+        <button class="pin-key" data-key="1">1</button>
+        <button class="pin-key" data-key="2">2</button>
+        <button class="pin-key" data-key="3">3</button>
+        <button class="pin-key" data-key="4">4</button>
+        <button class="pin-key" data-key="5">5</button>
+        <button class="pin-key" data-key="6">6</button>
+        <button class="pin-key" data-key="7">7</button>
+        <button class="pin-key" data-key="8">8</button>
+        <button class="pin-key" data-key="9">9</button>
+        <button class="pin-key pin-key-empty" aria-hidden="true"></button>
+        <button class="pin-key" data-key="0">0</button>
+        <button class="pin-key pin-key-back" data-action="back" aria-label="Delete">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM19 15.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MAIN CONTENT (revealed after passcode)        -->
+  <!-- ============================================== -->
+  <main id="content" class="content" aria-hidden="true">
+
+    <!-- PAGE 1: FLOWER BLOOM -->
+    <section class="page page-bloom" id="page-bloom">
+      <div class="bloom-stage" aria-hidden="true">
+        <!-- lily stem -->
+        <svg class="bloom-lily" viewBox="0 0 200 400" preserveAspectRatio="xMidYEnd meet">
+          <path class="stem stem-main" d="M100 400 Q98 280 100 180 Q102 100 100 40" fill="none" stroke="#3d6b3a" stroke-width="3" stroke-linecap="round"/>
+          <path class="leaf leaf-left" d="M100 280 Q60 270 50 240 Q70 260 100 270 Z" fill="#4a7d44"/>
+          <path class="leaf leaf-right" d="M100 220 Q140 210 150 180 Q130 200 100 210 Z" fill="#4a7d44"/>
+          <g class="lily-bloom" transform="translate(100 60)">
+            <g class="lily-petals">
+              <ellipse class="petal" cx="0" cy="-30" rx="12" ry="32" fill="#fff5dc" transform="rotate(0)"/>
+              <ellipse class="petal" cx="0" cy="-30" rx="12" ry="32" fill="#fff0d0" transform="rotate(60)"/>
+              <ellipse class="petal" cx="0" cy="-30" rx="12" ry="32" fill="#fff5dc" transform="rotate(120)"/>
+              <ellipse class="petal" cx="0" cy="-30" rx="12" ry="32" fill="#fff0d0" transform="rotate(180)"/>
+              <ellipse class="petal" cx="0" cy="-30" rx="12" ry="32" fill="#fff5dc" transform="rotate(240)"/>
+              <ellipse class="petal" cx="0" cy="-30" rx="12" ry="32" fill="#fff0d0" transform="rotate(300)"/>
+            </g>
+            <circle class="lily-center" cx="0" cy="0" r="6" fill="#d4a14a"/>
+            <g class="lily-stamens">
+              <line x1="0" y1="0" x2="-3" y2="-12" stroke="#d4a14a" stroke-width="1"/>
+              <line x1="0" y1="0" x2="3" y2="-12" stroke="#d4a14a" stroke-width="1"/>
+              <line x1="0" y1="0" x2="-5" y2="-10" stroke="#d4a14a" stroke-width="1"/>
+              <line x1="0" y1="0" x2="5" y2="-10" stroke="#d4a14a" stroke-width="1"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- roses scattered around -->
+        <div class="rose rose-1"><svg viewBox="0 0 100 100">
+          <path d="M50 18 C72 18 84 33 84 52 C84 72 68 84 50 84 C32 84 16 72 16 52 C16 33 28 18 50 18Z" fill="#b8284e"/>
+          <path d="M50 28 C66 28 76 40 76 52 C76 66 63 76 50 76 C37 76 24 66 24 52 C24 40 34 28 50 28Z" fill="#d6406b"/>
+          <path d="M50 36 C60 36 68 44 68 52 C68 62 60 68 50 68 C40 68 32 62 32 52 C32 44 40 36 50 36Z" fill="#ec5683"/>
+          <path d="M50 44 C56 44 62 48 62 52 C62 58 57 62 50 62 C43 62 38 58 38 52 C38 48 44 44 50 44Z" fill="#ff7ba0"/>
+          <circle cx="50" cy="52" r="3" fill="#8b1e3a"/>
+        </svg></div>
+        <div class="rose rose-2"><svg viewBox="0 0 100 100">
+          <path d="M50 18 C72 18 84 33 84 52 C84 72 68 84 50 84 C32 84 16 72 16 52 C16 33 28 18 50 18Z" fill="#e890a8"/>
+          <path d="M50 28 C66 28 76 40 76 52 C76 66 63 76 50 76 C37 76 24 66 24 52 C24 40 34 28 50 28Z" fill="#f4a5bb"/>
+          <path d="M50 36 C60 36 68 44 68 52 C68 62 60 68 50 68 C40 68 32 62 32 52 C32 44 40 36 50 36Z" fill="#ffb8cd"/>
+          <path d="M50 44 C56 44 62 48 62 52 C62 58 57 62 50 62 C43 62 38 58 38 52 C38 48 44 44 50 44Z" fill="#ffd1de"/>
+          <circle cx="50" cy="52" r="3" fill="#c4677e"/>
+        </svg></div>
+        <div class="rose rose-3"><svg viewBox="0 0 100 100">
+          <path d="M50 18 C72 18 84 33 84 52 C84 72 68 84 50 84 C32 84 16 72 16 52 C16 33 28 18 50 18Z" fill="#b8284e"/>
+          <path d="M50 28 C66 28 76 40 76 52 C76 66 63 76 50 76 C37 76 24 66 24 52 C24 40 34 28 50 28Z" fill="#d6406b"/>
+          <path d="M50 36 C60 36 68 44 68 52 C68 62 60 68 50 68 C40 68 32 62 32 52 C32 44 40 36 50 36Z" fill="#ec5683"/>
+          <circle cx="50" cy="52" r="4" fill="#8b1e3a"/>
+        </svg></div>
+        <div class="rose rose-4"><svg viewBox="0 0 100 100">
+          <path d="M50 18 C72 18 84 33 84 52 C84 72 68 84 50 84 C32 84 16 72 16 52 C16 33 28 18 50 18Z" fill="#e890a8"/>
+          <path d="M50 28 C66 28 76 40 76 52 C76 66 63 76 50 76 C37 76 24 66 24 52 C24 40 34 28 50 28Z" fill="#f4a5bb"/>
+          <path d="M50 36 C60 36 68 44 68 52 C68 62 60 68 50 68 C40 68 32 62 32 52 C32 44 40 36 50 36Z" fill="#ffc4d3"/>
+          <circle cx="50" cy="52" r="3" fill="#c4677e"/>
+        </svg></div>
+        <div class="rose rose-5"><svg viewBox="0 0 100 100">
+          <path d="M50 18 C72 18 84 33 84 52 C84 72 68 84 50 84 C32 84 16 72 16 52 C16 33 28 18 50 18Z" fill="#9b1f3e"/>
+          <path d="M50 28 C66 28 76 40 76 52 C76 66 63 76 50 76 C37 76 24 66 24 52 C24 40 34 28 50 28Z" fill="#b8284e"/>
+          <path d="M50 36 C60 36 68 44 68 52 C68 62 60 68 50 68 C40 68 32 62 32 52 C32 44 40 36 50 36Z" fill="#d6406b"/>
+        </svg></div>
+
+        <!-- petals falling -->
+        <div class="petal petal-a"></div>
+        <div class="petal petal-b"></div>
+        <div class="petal petal-c"></div>
+        <div class="petal petal-d"></div>
+        <div class="petal petal-e"></div>
+        <div class="petal petal-f"></div>
+
+        <!-- blue twinkles -->
+        <span class="twinkle twinkle-1">✦</span>
+        <span class="twinkle twinkle-2">✦</span>
+      </div>
+
+      <div class="bloom-hero">
+        <div class="hero-photo">
+          <img src="assets/photos/10-rose-in-hair.jpg" alt="" class="hero-photo-img" onerror="this.style.display='none';this.parentNode.classList.add('photo-missing')">
+          <div class="hero-photo-fallback" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="48" fill="#3a0810"/>
+              <text x="50" y="44" text-anchor="middle" font-family="Italianno" font-size="14" fill="#f4e9d6">your photo</text>
+              <text x="50" y="60" text-anchor="middle" font-family="Italianno" font-size="14" fill="#f4e9d6">with the rose</text>
+              <text x="50" y="76" text-anchor="middle" font-size="8" fill="#d4a14a">drop into assets/photos/</text>
+            </svg>
+          </div>
+        </div>
+        <h1 class="bloom-caption" id="bloom-caption" data-text="I wore your favorite today."></h1>
+        <p class="bloom-sub">happy four months, dli mn</p>
+      </div>
+
+      <div class="scroll-prompt" aria-hidden="true">
+        <span>scroll</span>
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg>
+      </div>
+    </section>
+
+    <!-- PAGE 2: GIFT BOX -->
+    <section class="page page-gift" id="page-gift">
+      <h2 class="page-title">a little something</h2>
+      <p class="page-sub">tap the gift</p>
+
+      <div class="gift-stage">
+        <button class="gift" id="gift" aria-label="Open the gift">
+          <span class="gift-shadow"></span>
+          <span class="gift-box">
+            <span class="gift-side gift-side-front"></span>
+            <span class="gift-side gift-side-top"></span>
+            <span class="ribbon ribbon-v"></span>
+            <span class="ribbon ribbon-h"></span>
+            <span class="bow">
+              <span class="bow-left"></span>
+              <span class="bow-right"></span>
+              <span class="bow-center"></span>
+            </span>
+          </span>
+          <span class="gift-letter">
+            <svg viewBox="0 0 60 80">
+              <rect x="2" y="2" width="56" height="76" rx="2" fill="#f4e9d6" stroke="#b8987a" stroke-width="1"/>
+              <text x="30" y="30" text-anchor="middle" font-family="Italianno" font-size="14" fill="#5a0c1a">for you</text>
+              <text x="30" y="55" text-anchor="middle" font-size="16" fill="#b8284e">♡</text>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <p class="gift-hint" id="gift-hint">she's waiting for you to open it.</p>
+    </section>
+
+    <!-- PAGE 3: WAX-SEALED LETTER -->
+    <section class="page page-letter" id="page-letter">
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope">
+          <div class="envelope-front">
+            <p class="envelope-from">From: <span>Hama</span></p>
+            <p class="envelope-to">For: <span>Lanya</span></p>
+            <p class="envelope-tag">i love you so much</p>
+            <button class="wax-seal" id="wax-seal" aria-label="Open the letter">
+              <svg viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="34" fill="#8b1e2b"/>
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#5a0c1a" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>
+                <path d="M40 28 C33 28 28 33 28 40 C28 50 40 58 40 58 C40 58 52 50 52 40 C52 33 47 28 40 28Z" fill="#5a0c1a" opacity="0.6"/>
+                <path d="M40 30 C34 30 30 34 30 40 C30 48 40 54 40 54 C40 54 50 48 50 40 C50 34 46 30 40 30Z" fill="#a82838"/>
+                <text x="40" y="46" text-anchor="middle" font-family="Pinyon Script" font-size="18" fill="#5a0c1a">L</text>
+              </svg>
+              <span class="wax-seal-hint">tap to open</span>
+            </button>
+          </div>
+        </div>
+
+        <article class="letter" id="letter">
+          <div class="letter-paper">
+            <p class="letter-greet">Lanya,</p>
+            <p>Four months in and I still don't know how to write a letter to someone who already feels like every good word at once.</p>
+            <p>I know you worry sometimes — that distance might make me forget, that quieter days mean smaller feelings. Read this carefully, because it doesn't work that way for me. The days I talk less are the days I open your song again. The nights I can't reach you are the nights I play the recording of you breathing on call, because it's the closest thing to falling asleep next to you. I sketch you because your face won't leave my head — and I wouldn't want it to.</p>
+            <p>I remember the day at <em>So Delicious</em>. You in your leather jacket and tank, pretending to film a TikTok so we could see each other for half a second. I almost got hit by a car walking there because I couldn't think straight. I'd do it again. Every time. Without flinching.</p>
+            <p>I remember Valentine's Park. Nugget in my hand. The cat headband for Luna. My hand on your waist. Your dad praying nearby and us trying not to laugh from the nerves. The coffee shop, your head landing on my chest, my hand in your hair like I needed to check you were real.</p>
+            <p>You wrote me a song. A <em>whole song</em>, gyani mn. You learned the app, the lyrics, the melody — all of it, for me. Please stop wondering if it was good enough. It is one of the most cared-for I have ever felt in my entire life.</p>
+            <p>I know you sometimes feel like you don't have "talents." You do. Your talent is being someone people fall completely in love with. I know, because I'm the proof.</p>
+            <p>I want the Italy house. The backyard. The trees we'd plant. The room just for your plushies. The pool we'd never get out of. I want to be the one who locks the windows, checks the closet, carries you to bed — every single night, forever.</p>
+            <p>You never have to chase me, my baby. I'm already yours. I'm choosing you today, and tomorrow, and the day after, and every day after that.</p>
+            <p class="letter-close">Happy four months, dli mn.</p>
+            <p class="letter-sign">— Hama 🤍</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 4: FAVORITE PERSON -->
+    <section class="page page-favorite" id="page-favorite">
+      <svg class="leopard-star leopard-star-tl" viewBox="0 0 100 100"><use href="#leopard-star"/></svg>
+      <svg class="leopard-star leopard-star-tr" viewBox="0 0 100 100"><use href="#leopard-star"/></svg>
+      <svg class="leopard-star leopard-star-br" viewBox="0 0 100 100"><use href="#leopard-star"/></svg>
+
+      <div class="polaroid polaroid-hero">
+        <span class="tape tape-tl"></span>
+        <span class="tape tape-tr"></span>
+        <div class="polaroid-photo">
+          <img src="assets/photos/01-tree.jpg" alt="us under the tree" onerror="this.style.display='none';this.parentNode.classList.add('photo-missing')">
+          <div class="polaroid-fallback" aria-hidden="true">
+            <p>us 🤍</p>
+            <small>assets/photos/01-tree.jpg</small>
+          </div>
+        </div>
+        <p class="polaroid-caption">my favorite person 🤍</p>
+      </div>
+
+      <p class="page-sub favorite-sub">since the day the world got lucky.</p>
+    </section>
+
+    <!-- PAGE 5: OUR STORY -->
+    <section class="page page-story" id="page-story">
+      <h2 class="page-title">our story so far</h2>
+
+      <div class="memory-card memory-1">
+        <span class="tape tape-tl"></span>
+        <div class="memory-icon" aria-hidden="true">🍔</div>
+        <h3>So Delicious</h3>
+        <p>You in your leather jacket. I almost got hit by a car walking there because I couldn't think straight. You came outside pretending to film a TikTok — half a second of seeing you and I was ruined for the day.</p>
+      </div>
+
+      <div class="memory-card memory-2">
+        <span class="tape tape-tr"></span>
+        <div class="memory-icon" aria-hidden="true">🦆</div>
+        <h3>Valentine's Park</h3>
+        <p>Nugget in my hand. The cat headband I picked because she reminded me of Luna. Your dad praying nearby. My hand on your waist for the first time. I prayed for you the whole walk home.</p>
+      </div>
+
+      <div class="memory-card memory-3">
+        <span class="tape tape-tl"></span>
+        <div class="memory-icon" aria-hidden="true">☕</div>
+        <h3>The Coffee Shop</h3>
+        <p>You were shy when I walked in. I sat beside you and pulled you in by the waist and your head landed on my chest like it belonged there. I touched your hair just to make sure you were real.</p>
+      </div>
+
+      <button class="song-card" id="song-card" aria-label="The song you made me">
+        <span class="song-note">♪</span>
+        <h3>the song</h3>
+        <p>you learned a whole app for me. <em>please</em> never doubt it again.</p>
+      </button>
+    </section>
+
+    <!-- PAGE 6: I KNOW YOU -->
+    <section class="page page-know-you" id="page-know-you">
+      <h2 class="page-title">i know you</h2>
+      <p class="page-sub">all the little pieces of you i've been collecting</p>
+
+      <div class="scrapbook">
+        <div class="sticker sticker-flowers"><span class="sticker-emoji">🌷</span><strong>flowers</strong>lilies + pink/red roses</div>
+        <div class="sticker sticker-food"><span class="sticker-emoji">🍴</span><strong>food</strong>fasulya · purple cabbage · qyse · taxes chicken · white burger</div>
+        <div class="sticker sticker-dessert"><span class="sticker-emoji">🧁</span><strong>dessert</strong>shlkcolata — the cup one. always.</div>
+        <div class="sticker sticker-fruit"><span class="sticker-emoji">🍓</span><strong>fruit</strong>haluzha · hangy duna · strawberry · banana · kiwi · berries</div>
+        <div class="sticker sticker-books"><span class="sticker-emoji">📚</span><strong>books</strong><em>midnight library · caraval · legendary · finale</em></div>
+        <div class="sticker sticker-movies"><span class="sticker-emoji">🎬</span><strong>movies</strong><em>the notebook · scream · wayne</em></div>
+        <div class="sticker sticker-music"><span class="sticker-emoji">🎵</span><strong>music</strong>ghost girl · star shopping · billie · <em>to hati · da bro jem bella</em> — homer dizaye</div>
+        <div class="sticker sticker-games"><span class="sticker-emoji">🎮</span><strong>roblox</strong>hide & seek · murder mystery · dead rails</div>
+        <div class="sticker sticker-disney"><span class="sticker-emoji">👗</span><strong>disney</strong>mulan · snow white</div>
+        <div class="sticker sticker-actors"><span class="sticker-emoji">🎭</span><strong>actors</strong>matthew lillard · pedro pascal</div>
+        <div class="sticker sticker-perfume"><span class="sticker-emoji">🌸</span><strong>perfume</strong>kayali vanilla 28 · lattafa eclaire</div>
+        <div class="sticker sticker-sauce"><span class="sticker-emoji">🥫</span><strong>sauce</strong>honey mustard · sweet chili · spicy mayo</div>
+        <div class="sticker sticker-mini"><span class="sticker-emoji">🍋</span><strong>mini food</strong>buldak purple (the lemon one)</div>
+        <div class="sticker sticker-chips"><span class="sticker-emoji">🥔</span><strong>chips</strong>wizzo · lay's · meto — <em>vinegar, the acidic kind</em></div>
+        <div class="sticker sticker-color"><span class="sticker-emoji">💙</span><strong>color</strong>blue. always blue.</div>
+
+        <div class="polaroid polaroid-small">
+          <span class="tape tape-tl"></span>
+          <div class="polaroid-photo">
+            <img src="assets/photos/02-grass.jpg" alt="" onerror="this.style.display='none';this.parentNode.classList.add('photo-missing')">
+            <div class="polaroid-fallback"><p>us</p></div>
+          </div>
+          <p class="polaroid-caption">us</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: EVEN THROUGH A SCREEN -->
+    <section class="page page-screen" id="page-screen">
+      <h2 class="page-title">even through a screen</h2>
+      <p class="page-sub">the part nobody else sees — every call, every late night.<br>i love them all.</p>
+
+      <div class="phone-gallery">
+        <div class="phone phone-1">
+          <div class="phone-photo">
+            <img src="assets/photos/04-ft-plush-grey.jpg" alt="" onerror="this.style.display='none';this.parentNode.classList.add('photo-missing')">
+            <div class="phone-fallback"><span>📞</span></div>
+          </div>
+        </div>
+        <div class="phone phone-2">
+          <div class="phone-photo">
+            <img src="assets/photos/05-ft-plush-white.jpg" alt="" onerror="this.style.display='none';this.parentNode.classList.add('photo-missing')">
+            <div class="phone-fallback"><span>📞</span></div>
+          </div>
+        </div>
+        <div class="phone phone-3">
+          <div class="phone-photo">
+            <img src="assets/photos/07-ft-glasses.jpg" alt="" onerror="this.style.display='none';this.parentNode.classList.add('photo-missing')">
+            <div class="phone-fallback"><span>📞</span></div>
+          </div>
+        </div>
+        <div class="phone phone-4">
+          <div class="phone-photo">
+            <img src="assets/photos/08-ft-sleepy.jpg" alt="" onerror="this.style.display='none';this.parentNode.classList.add('photo-missing')">
+            <div class="phone-fallback"><span>📞</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="screen-quote">"<span>i fall in love every time you pick up.</span>"</p>
+    </section>
+
+    <!-- PAGE 8: THE BABIES MISS YOU TOO -->
+    <section class="page page-cats" id="page-cats">
+      <h2 class="page-title">the babies miss you too</h2>
+      <p class="page-sub">we counted six (1).</p>
+
+      <div class="paw paw-1" aria-hidden="true">🐾</div>
+      <div class="paw paw-2" aria-hidden="true">🐾</div>
+      <div class="paw paw-3" aria-hidden="true">🐾</div>
+
+      <div class="cat-grid">
+        <!-- Mila: sealpoint cream with blue eyes -->
+        <div class="cat-card">
+          <span class="tape tape-tr"></span>
+          <svg class="cat-portrait" viewBox="0 0 100 100">
+            <!-- body fur cream -->
+            <ellipse cx="50" cy="62" rx="32" ry="28" fill="#f5e6d3"/>
+            <!-- head -->
+            <circle cx="50" cy="48" r="25" fill="#f5e6d3"/>
+            <!-- sealpoint mask -->
+            <ellipse cx="50" cy="55" rx="14" ry="11" fill="#6b4a3e" opacity="0.85"/>
+            <!-- ears with point coloring -->
+            <path d="M30 32 L26 18 L40 28 Z" fill="#5a3d33"/>
+            <path d="M70 32 L74 18 L60 28 Z" fill="#5a3d33"/>
+            <path d="M32 30 L29 22 L37 28 Z" fill="#f5b4a0"/>
+            <path d="M68 30 L71 22 L63 28 Z" fill="#f5b4a0"/>
+            <!-- blue eyes -->
+            <ellipse cx="42" cy="48" rx="3.5" ry="4.5" fill="#7eb6e8"/>
+            <ellipse cx="58" cy="48" rx="3.5" ry="4.5" fill="#7eb6e8"/>
+            <circle cx="42" cy="48" r="1.5" fill="#1a1a1a"/>
+            <circle cx="58" cy="48" r="1.5" fill="#1a1a1a"/>
+            <!-- pink nose -->
+            <path d="M48 56 L52 56 L50 58 Z" fill="#d96687"/>
+            <!-- mouth -->
+            <path d="M50 58 Q47 61 44 60 M50 58 Q53 61 56 60" stroke="#5a3d33" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <!-- whiskers -->
+            <line x1="28" y1="58" x2="38" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="28" y1="62" x2="38" y2="61" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="58" x2="62" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="62" x2="62" y2="61" stroke="#fff" stroke-width="0.7"/>
+          </svg>
+          <h3>Mila</h3>
+          <p>blue-eyed princess. <em>meow.</em></p>
+        </div>
+
+        <!-- Gurpa: solid dark grey -->
+        <div class="cat-card">
+          <span class="tape tape-tl"></span>
+          <svg class="cat-portrait" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="62" rx="32" ry="28" fill="#4a4a52"/>
+            <circle cx="50" cy="48" r="25" fill="#4a4a52"/>
+            <!-- fluffy chest tufts -->
+            <path d="M35 70 Q40 75 45 72 Q50 76 55 72 Q60 75 65 70" stroke="#5e5e66" stroke-width="2" fill="none"/>
+            <path d="M30 32 L26 18 L40 28 Z" fill="#3a3a42"/>
+            <path d="M70 32 L74 18 L60 28 Z" fill="#3a3a42"/>
+            <path d="M32 30 L29 22 L37 28 Z" fill="#7a5560"/>
+            <path d="M68 30 L71 22 L63 28 Z" fill="#7a5560"/>
+            <!-- yellow eyes -->
+            <ellipse cx="42" cy="48" rx="3.5" ry="4.5" fill="#e8c860"/>
+            <ellipse cx="58" cy="48" rx="3.5" ry="4.5" fill="#e8c860"/>
+            <ellipse cx="42" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <ellipse cx="58" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <path d="M47 56 L53 56 L50 59 Z" fill="#2a2a2a"/>
+            <path d="M50 59 Q47 62 44 61 M50 59 Q53 62 56 61" stroke="#2a2a2a" stroke-width="1" fill="none"/>
+            <line x1="28" y1="58" x2="38" y2="59" stroke="#fff" stroke-width="0.6" opacity="0.7"/>
+            <line x1="28" y1="62" x2="38" y2="61" stroke="#fff" stroke-width="0.6" opacity="0.7"/>
+            <line x1="72" y1="58" x2="62" y2="59" stroke="#fff" stroke-width="0.6" opacity="0.7"/>
+            <line x1="72" y1="62" x2="62" y2="61" stroke="#fff" stroke-width="0.6" opacity="0.7"/>
+          </svg>
+          <h3>Gurpa</h3>
+          <p>the dignified one. <em>mrrrr.</em></p>
+        </div>
+
+        <!-- Pamo: medium grey with white V -->
+        <div class="cat-card">
+          <span class="tape tape-tr"></span>
+          <svg class="cat-portrait" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="62" rx="32" ry="28" fill="#7a7a85"/>
+            <circle cx="50" cy="48" r="25" fill="#7a7a85"/>
+            <!-- white V blaze and lower face -->
+            <path d="M50 38 L42 52 L50 62 L58 52 Z" fill="#f5f0e8"/>
+            <ellipse cx="50" cy="60" rx="12" ry="8" fill="#f5f0e8"/>
+            <path d="M30 32 L26 18 L40 28 Z" fill="#5a5a65"/>
+            <path d="M70 32 L74 18 L60 28 Z" fill="#5a5a65"/>
+            <path d="M32 30 L29 22 L37 28 Z" fill="#a8838f"/>
+            <path d="M68 30 L71 22 L63 28 Z" fill="#a8838f"/>
+            <ellipse cx="42" cy="48" rx="3.5" ry="4.5" fill="#e8c860"/>
+            <ellipse cx="58" cy="48" rx="3.5" ry="4.5" fill="#e8c860"/>
+            <ellipse cx="42" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <ellipse cx="58" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <path d="M47 56 L53 56 L50 59 Z" fill="#d96687"/>
+            <path d="M50 59 Q47 62 44 61 M50 59 Q53 62 56 61" stroke="#5a3d33" stroke-width="1" fill="none"/>
+            <line x1="28" y1="58" x2="38" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="28" y1="62" x2="38" y2="61" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="58" x2="62" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="62" x2="62" y2="61" stroke="#fff" stroke-width="0.7"/>
+          </svg>
+          <h3>Pamo</h3>
+          <p>marked with a V for "very loved." <em>mew.</em></p>
+        </div>
+
+        <!-- Mica: light grey -->
+        <div class="cat-card">
+          <span class="tape tape-tl"></span>
+          <svg class="cat-portrait" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="62" rx="32" ry="28" fill="#bcbcc6"/>
+            <circle cx="50" cy="48" r="25" fill="#bcbcc6"/>
+            <path d="M30 32 L26 18 L40 28 Z" fill="#9b9ba8"/>
+            <path d="M70 32 L74 18 L60 28 Z" fill="#9b9ba8"/>
+            <path d="M32 30 L29 22 L37 28 Z" fill="#e0a8b8"/>
+            <path d="M68 30 L71 22 L63 28 Z" fill="#e0a8b8"/>
+            <ellipse cx="42" cy="48" rx="3.5" ry="4.5" fill="#e8c860"/>
+            <ellipse cx="58" cy="48" rx="3.5" ry="4.5" fill="#e8c860"/>
+            <ellipse cx="42" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <ellipse cx="58" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <path d="M47 56 L53 56 L50 59 Z" fill="#d96687"/>
+            <path d="M50 59 Q47 62 44 61 M50 59 Q53 62 56 61" stroke="#7a5560" stroke-width="1" fill="none"/>
+            <line x1="28" y1="58" x2="38" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="28" y1="62" x2="38" y2="61" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="58" x2="62" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="62" x2="62" y2="61" stroke="#fff" stroke-width="0.7"/>
+          </svg>
+          <h3>Mica</h3>
+          <p>quiet, soft, the cloud cat. <em>prrr.</em></p>
+        </div>
+
+        <!-- Luna: black tuxedo with heart marking - SPECIAL -->
+        <div class="cat-card cat-card-luna">
+          <span class="tape tape-tr"></span>
+          <span class="luna-heart" aria-hidden="true">♡</span>
+          <svg class="cat-portrait" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="62" rx="32" ry="28" fill="#1f1f24"/>
+            <circle cx="50" cy="48" r="25" fill="#1f1f24"/>
+            <!-- heart-shape white mask: two lobes top, point at lip -->
+            <path d="M42 44 C38 40 32 42 32 47 C32 52 42 60 50 64 C58 60 68 52 68 47 C68 42 62 40 58 44 C56 46 53 47 50 47 C47 47 44 46 42 44Z" fill="#f5f0e8"/>
+            <!-- white chest -->
+            <ellipse cx="50" cy="78" rx="14" ry="8" fill="#f5f0e8"/>
+            <path d="M30 32 L26 18 L40 28 Z" fill="#0f0f14"/>
+            <path d="M70 32 L74 18 L60 28 Z" fill="#0f0f14"/>
+            <path d="M32 30 L29 22 L37 28 Z" fill="#7a3a4a"/>
+            <path d="M68 30 L71 22 L63 28 Z" fill="#7a3a4a"/>
+            <ellipse cx="42" cy="48" rx="3.5" ry="4.5" fill="#e8c860"/>
+            <ellipse cx="58" cy="48" rx="3.5" ry="4.5" fill="#e8c860"/>
+            <ellipse cx="42" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <ellipse cx="58" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <path d="M48 56 L52 56 L50 58 Z" fill="#d96687"/>
+            <path d="M50 58 Q47 60 44 59 M50 58 Q53 60 56 59" stroke="#5a3d33" stroke-width="1" fill="none"/>
+            <line x1="28" y1="58" x2="38" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="28" y1="62" x2="38" y2="61" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="58" x2="62" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="62" x2="62" y2="61" stroke="#fff" stroke-width="0.7"/>
+          </svg>
+          <h3>Luna</h3>
+          <p>she literally wears a heart. <em>same, Luna. same.</em></p>
+        </div>
+
+        <!-- Tuta: bengali rosetted -->
+        <div class="cat-card">
+          <span class="tape tape-tl"></span>
+          <svg class="cat-portrait" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="62" rx="32" ry="28" fill="#d4a05a"/>
+            <circle cx="50" cy="48" r="25" fill="#d4a05a"/>
+            <!-- bengali spots/rosettes -->
+            <circle cx="35" cy="65" r="2.5" fill="#5a3a18" opacity="0.7"/>
+            <circle cx="65" cy="65" r="2.5" fill="#5a3a18" opacity="0.7"/>
+            <circle cx="50" cy="70" r="2" fill="#5a3a18" opacity="0.7"/>
+            <circle cx="40" cy="75" r="2" fill="#5a3a18" opacity="0.7"/>
+            <circle cx="60" cy="75" r="2" fill="#5a3a18" opacity="0.7"/>
+            <!-- forehead M stripes -->
+            <path d="M40 32 L43 38 M50 30 L50 38 M60 32 L57 38" stroke="#5a3a18" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M30 32 L26 18 L40 28 Z" fill="#a87a3a"/>
+            <path d="M70 32 L74 18 L60 28 Z" fill="#a87a3a"/>
+            <path d="M32 30 L29 22 L37 28 Z" fill="#e8b8a0"/>
+            <path d="M68 30 L71 22 L63 28 Z" fill="#e8b8a0"/>
+            <ellipse cx="42" cy="48" rx="3.5" ry="4.5" fill="#7ab864"/>
+            <ellipse cx="58" cy="48" rx="3.5" ry="4.5" fill="#7ab864"/>
+            <ellipse cx="42" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <ellipse cx="58" cy="48" rx="1" ry="3.5" fill="#1a1a1a"/>
+            <path d="M47 56 L53 56 L50 59 Z" fill="#d96687"/>
+            <path d="M50 59 Q47 62 44 61 M50 59 Q53 62 56 61" stroke="#5a3a18" stroke-width="1" fill="none"/>
+            <line x1="28" y1="58" x2="38" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="28" y1="62" x2="38" y2="61" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="58" x2="62" y2="59" stroke="#fff" stroke-width="0.7"/>
+            <line x1="72" y1="62" x2="62" y2="61" stroke="#fff" stroke-width="0.7"/>
+          </svg>
+          <h3>Tuta</h3>
+          <p>the little wild one. <em>chirp.</em></p>
+        </div>
+      </div>
+
+      <p class="cats-sub">they're sleeping in your sweater. we both miss you.</p>
+    </section>
+
+    <!-- PAGE 9: MY PROMISE -->
+    <section class="page page-promise" id="page-promise">
+      <svg class="promise-ward" viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="40" cy="40" r="30" fill="none" stroke="#d4a14a" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+        <text x="40" y="46" text-anchor="middle" font-size="20" fill="#d4a14a">✦</text>
+      </svg>
+
+      <article class="promise-card">
+        <h2 class="promise-title">when you're scared,<br>this is what i do</h2>
+        <p>Babe, don't worry. I'll make sure nothing's around in the room — lock all the windows, cover them, check your closet, close it. Then I'll come get you from the living room.</p>
+        <p>You'll be in my hands as I carry you, and I'll lay you on the bed. I'll go turn off the rest of the lights around the house, then come back to you.</p>
+        <p>Turn off the light. Slip into bed. Cuddle you on the side you're facing the wall.</p>
+        <p class="promise-foot"><em>you're safe with me. always.</em></p>
+      </article>
+
+      <p class="promise-warding">no spiders. no jinns. not on my watch.</p>
+    </section>
+
+    <!-- PAGE 10: LITTLE THINGS -->
+    <section class="page page-little-things" id="page-little-things">
+      <h2 class="page-title">little things</h2>
+      <p class="page-sub">a partial list. it gets longer every day.</p>
+
+      <ol class="little-list">
+        <li>the way you bite your lip when you're thinking</li>
+        <li>the leather jacket at <em>So Delicious</em> — burned into me forever</li>
+        <li>pink roses and lilies — always, only for you</li>
+        <li>you and a cup of shlkcolata = my favorite scene</li>
+        <li><strong>the song you wrote me.</strong> <em>(no further comment needed.)</em></li>
+        <li>Nugget. always Nugget. <span class="hidden-duck" id="hidden-duck" role="button" tabindex="0" aria-label="quack">🦆</span></li>
+        <li><em>To Hati</em> on repeat, every drive</li>
+        <li>your "i don't like him" Lil Peep lies 🎧</li>
+        <li>Italy. backyard. plushie room. promise.</li>
+      </ol>
+
+      <p class="duck-found" id="duck-found" aria-live="polite"></p>
+    </section>
+
+    <!-- PAGE 11: COUNTDOWN -->
+    <section class="page page-countdown" id="page-countdown">
+      <h2 class="page-title">counting down</h2>
+      <p class="page-sub">to the next time the world gets a little bigger</p>
+
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="cd-unit"><span class="cd-num" data-unit="days">--</span><span class="cd-label">days</span></div>
+        <div class="cd-unit"><span class="cd-num" data-unit="hours">--</span><span class="cd-label">hours</span></div>
+        <div class="cd-unit"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label">min</span></div>
+        <div class="cd-unit"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">sec</span></div>
+      </div>
+
+      <p class="countdown-target">until <strong>may 20</strong> — four whole months of you.</p>
+
+      <div class="signoff">
+        <p class="signoff-text">i'm choosing you today,<br>and tomorrow,<br>and the day after,<br>and the day after that.</p>
+        <p class="signoff-name">— Hama 🤍</p>
+      </div>
+
+      <p class="reload-note">refresh to live it again, gyani mn.</p>
+    </section>
+
+  </main>
+
+  <!-- Reusable SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- leopard star: a 5-point star filled with leopard-pattern via radial dots -->
+      <symbol id="leopard-star" viewBox="0 0 100 100">
+        <defs>
+          <pattern id="leopard-pat" patternUnits="userSpaceOnUse" width="14" height="14">
+            <rect width="14" height="14" fill="#d4a14a"/>
+            <circle cx="3" cy="3" r="2" fill="#4a2810"/>
+            <circle cx="10" cy="7" r="1.8" fill="#4a2810"/>
+            <circle cx="5" cy="11" r="2.2" fill="#4a2810"/>
+            <circle cx="12" cy="12" r="1.5" fill="#4a2810"/>
+          </pattern>
+        </defs>
+        <path d="M50 5 L61 38 L96 38 L67 58 L78 92 L50 72 L22 92 L33 58 L4 38 L39 38 Z" fill="url(#leopard-pat)" stroke="#8b1e2b" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
